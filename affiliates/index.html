@@ -349,7 +349,7 @@
       margin-bottom: 4px;
     }
     .confirm-logo img {
-      height: 80px; width: auto; display: block;
+      height: 140px; width: auto; display: block;
     }
     .confirm-screen h2 {
       font-family: 'Anton', sans-serif;
@@ -883,15 +883,54 @@
     form.addEventListener('input', checkForm);
     form.addEventListener('change', checkForm);
 
-    // ── Form submit → show confirmation ──
+    // ── Form submit → POST to /api/apply ──
     form.addEventListener('submit', function(e) {
       e.preventDefault();
-      var applicantName  = document.getElementById('f-name').value;
-      var applicantEmail = document.getElementById('f-email').value;
-      // Prefill setup fields
-      document.getElementById('setup-name').value  = applicantName;
-      document.getElementById('setup-email').value = applicantEmail;
-      showStep('step-confirm');
+      var applicantName  = document.getElementById('f-name').value.trim();
+      var applicantEmail = document.getElementById('f-email').value.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName:     applicantName,
+          email:        applicantEmail,
+          phone:        document.getElementById('f-phone').value.trim(),
+          country:      document.getElementById('f-city').value.trim(),
+          platform:     [
+            document.getElementById('f-ig').value.trim(),
+            document.getElementById('f-tt').value.trim(),
+            document.getElementById('f-yt').value.trim(),
+            document.getElementById('f-sub').value.trim(),
+            document.getElementById('f-pod').value.trim(),
+            document.getElementById('f-web').value.trim(),
+            document.getElementById('f-li').value.trim(),
+            document.getElementById('f-other').value.trim()
+          ].filter(Boolean).join(', ') || 'Not specified',
+          audienceSize: '',
+          niche:        '',
+          whyPartner:   ''
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.success) {
+          document.getElementById('setup-name').value  = applicantName;
+          document.getElementById('setup-email').value = applicantEmail;
+          showStep('step-confirm');
+        } else {
+          alert('Something went wrong. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit application ›';
+        }
+      })
+      .catch(function() {
+        alert('Something went wrong. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit application ›';
+      });
     });
 
     // ── Confirmation → setup (after 4 s or on click) ──
@@ -901,8 +940,40 @@
       showStep('step-setup');
     });
 
-    // ── Setup submit ──
-    function submitSetup() { showStep('step-done'); }
+    // ── Setup submit → POST to /api/setup ──
+    function submitSetup() {
+      var taxFile = document.getElementById('tax-file').files[0];
+      if (!taxFile) { alert('Please upload your tax form (W-9 or W-8BEN).'); return; }
+
+      var setupBtn = document.querySelector('#step-setup .btn-submit');
+      setupBtn.disabled = true;
+      setupBtn.textContent = 'Sending…';
+
+      var fd = new FormData();
+      fd.append('fullName',      document.getElementById('setup-name').value.trim());
+      fd.append('email',         document.getElementById('setup-email').value.trim());
+      fd.append('bankName',      document.getElementById('setup-bank').value.trim());
+      fd.append('accountNumber', document.getElementById('setup-acct').value.trim());
+      fd.append('routingSwift',  document.getElementById('setup-routing').value.trim());
+      fd.append('taxFile',       taxFile);
+
+      fetch('/api/setup', { method: 'POST', body: fd })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.success) {
+            showStep('step-done');
+          } else {
+            alert('Something went wrong. Please try again.');
+            setupBtn.disabled = false;
+            setupBtn.textContent = 'Complete affiliate setup ›';
+          }
+        })
+        .catch(function() {
+          alert('Something went wrong. Please try again.');
+          setupBtn.disabled = false;
+          setupBtn.textContent = 'Complete affiliate setup ›';
+        });
+    }
 
     function showStep(stepId) {
       ['step-form','step-confirm','step-setup','step-done'].forEach(function(id) {
