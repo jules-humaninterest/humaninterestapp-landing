@@ -7,56 +7,8 @@ function getAuthClient() {
   const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
   return new google.auth.GoogleAuth({
     credentials,
-    scopes: [
-      'https://www.googleapis.com/auth/spreadsheets',
-      'https://www.googleapis.com/auth/drive.file',
-    ],
+    scopes: ['https://www.googleapis.com/auth/spreadsheets'],
   });
-}
-
-async function getOrCreateSheet(auth) {
-  const drive = google.drive({ version: 'v3', auth });
-  const sheets = google.sheets({ version: 'v4', auth });
-  const folderId = process.env.DRIVE_FOLDER_ID;
-
-  const list = await drive.files.list({
-    q: `name='Affiliate Applications' and '${folderId}' in parents and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`,
-    fields: 'files(id)',
-  });
-
-  if (list.data.files.length > 0) {
-    return list.data.files[0].id;
-  }
-
-  const created = await sheets.spreadsheets.create({
-    requestBody: {
-      properties: { title: 'Affiliate Applications' },
-      sheets: [{
-        properties: { title: 'Applications' },
-        data: [{
-          startRow: 0,
-          startColumn: 0,
-          rowData: [{
-            values: [
-              'Submitted At', 'Full Name', 'Email', 'Phone', 'City',
-              'Based in NYC', 'Platforms', 'Status'
-            ].map(v => ({ userEnteredValue: { stringValue: v } }))
-          }]
-        }]
-      }]
-    }
-  });
-
-  const sheetId = created.data.spreadsheetId;
-
-  await drive.files.update({
-    fileId: sheetId,
-    addParents: folderId,
-    removeParents: 'root',
-    fields: 'id, parents',
-  });
-
-  return sheetId;
 }
 
 module.exports = async function handler(req, res) {
@@ -65,14 +17,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const {
-      fullName,
-      email,
-      phone,
-      country,
-      platform,
-      basedInNyc,
-    } = req.body;
+    const { fullName, email, phone, country, platform, basedInNyc } = req.body;
 
     if (!fullName || !email) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -84,11 +29,29 @@ module.exports = async function handler(req, res) {
 
     const auth = getAuthClient();
     const sheets = google.sheets({ version: 'v4', auth });
-    const sheetId = await getOrCreateSheet(auth);
+    const sheetId = process.env.SHEET_ID;
 
+    // Ensure header row exists
+    const existing = await sheets.spreadsheets.values.get({
+      spreadsheetId: sheetId,
+      range: 'Sheet1!A1:H1',
+    });
+
+    if (!existing.data.values || existing.data.values.length === 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId: sheetId,
+        range: 'Sheet1!A1:H1',
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Platforms', 'Status']],
+        },
+      });
+    }
+
+    // Append application row
     await sheets.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'Applications!A:H',
+      range: 'Sheet1!A:H',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
         values: [[
@@ -104,6 +67,7 @@ module.exports = async function handler(req, res) {
       },
     });
 
+    // Confirmation email to applicant
     await resend.emails.send({
       from: 'Hi. <support@humaninterestapp.com>',
       to: email,
@@ -130,6 +94,7 @@ module.exports = async function handler(req, res) {
       `,
     });
 
+    // Internal notification
     await resend.emails.send({
       from: 'Hi. Affiliates <support@humaninterestapp.com>',
       to: process.env.NOTIFY_EMAIL,
