@@ -2,7 +2,6 @@
   "name": "humaninterestapp-landing",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "dependencies": {
     "formidable": "^3.5.1",
     "googleapis": "^140.0.1",
