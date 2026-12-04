@@ -345,13 +345,16 @@
     }
     .confirm-screen.active { display: flex; }
     .confirm-logo {
-      font-family: 'Anton', sans-serif;
-      font-size: 48px; color: var(--yellow);
+      display: flex; justify-content: center; align-items: center;
+      margin-bottom: 4px;
+    }
+    .confirm-logo img {
+      height: 80px; width: auto; display: block;
     }
     .confirm-screen h2 {
       font-family: 'Anton', sans-serif;
-      font-size: 32px; color: var(--yellow);
-      text-transform: uppercase;
+      font-size: 36px; color: var(--yellow);
+      text-transform: uppercase; letter-spacing: 0.01em;
     }
     .confirm-screen p { font-size: 15px; color: var(--muted); line-height: 1.65; max-width: 440px; }
     .btn-continue {
@@ -650,7 +653,7 @@
       <h2 class="cta-title">Refer once.<br>Get paid every month.</h2>
       <p class="hi-body">Apply in two minutes.</p>
       <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
-      <p class="cta-contact">Have questions? <a href="mailto:host@humaninterestapp.com">Get in touch.</a></p>
+      <p class="cta-contact">Have questions? <a href="mailto:support@humaninterestapp.com">Get in touch.</a></p>
     </div>
   </section>
 
@@ -773,7 +776,7 @@
 
       <!-- STEP 2: Confirmation -->
       <div class="confirm-screen" id="step-confirm">
-        <div class="confirm-logo">Hi.</div>
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
         <h2>Application received!</h2>
         <p>Thank you for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program.</p>
         <p>We're reviewing your application. Keep an eye on your inbox for the next steps.</p>
@@ -782,7 +785,7 @@
 
       <!-- STEP 3: Setup -->
       <div class="confirm-screen" id="step-setup">
-        <div class="confirm-logo">Hi.</div>
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
         <h2>You're approved!</h2>
         <p>Welcome to the <span style="color:var(--yellow);">Hi</span> Affiliate Program. Set up your affiliate account in three quick steps.</p>
         <div style="width:100%; text-align:left; margin-top:8px;">
@@ -823,7 +826,7 @@
 
       <!-- STEP 4: Done -->
       <div class="confirm-screen" id="step-done">
-        <div class="confirm-logo">Hi.</div>
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
         <h2>You're all set!</h2>
         <p>We've received your details.</p>
         <p>We'll email you as soon as your affiliate link is ready to share.</p>
