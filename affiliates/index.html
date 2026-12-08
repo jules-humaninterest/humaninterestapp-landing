@@ -941,15 +941,22 @@
       setupBtn.disabled = true;
       setupBtn.textContent = 'Sending…';
 
-      var fd = new FormData();
-      fd.append('fullName',      document.getElementById('setup-name').value.trim());
-      fd.append('email',         document.getElementById('setup-email').value.trim());
-      fd.append('bankName',      document.getElementById('setup-bank').value.trim());
-      fd.append('accountNumber', document.getElementById('setup-acct').value.trim());
-      fd.append('routingSwift',  document.getElementById('setup-routing').value.trim());
-      fd.append('taxFile',       taxFile);
-
-      fetch('/api/setup', { method: 'POST', body: fd })
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var base64 = e.target.result.split(',')[1];
+        fetch('/api/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email:         document.getElementById('setup-email').value.trim(),
+            bankName:      document.getElementById('setup-bank').value.trim(),
+            accountNumber: document.getElementById('setup-acct').value.trim(),
+            routingSwift:  document.getElementById('setup-routing').value.trim(),
+            fileBase64:    base64,
+            fileName:      taxFile.name,
+            fileMime:      taxFile.type,
+          })
+        })
         .then(function(r) { return r.json(); })
         .then(function(data) {
           if (data.success) {
@@ -965,6 +972,8 @@
           setupBtn.disabled = false;
           setupBtn.textContent = 'Complete affiliate setup ›';
         });
+      };
+      reader.readAsDataURL(taxFile);
     }
 
     function showStep(stepId) {
