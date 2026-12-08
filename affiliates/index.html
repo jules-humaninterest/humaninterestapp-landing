@@ -267,8 +267,9 @@
     .modal-overlay {
       display: none; position: fixed; inset: 0;
       background: rgba(0,0,0,0.88); z-index: 2000;
-      align-items: center; justify-content: center;
-      padding: 20px; overflow-y: auto;
+      align-items: flex-start; justify-content: center;
+      padding: 16px; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .modal-overlay.open { display: flex; }
     .modal {
@@ -276,6 +277,7 @@
       border-radius: 20px; padding: 48px;
       width: 100%; max-width: 600px;
       position: relative;
+      margin: auto;
     }
     .modal-close {
       position: absolute; top: 20px; right: 24px;
@@ -293,7 +295,11 @@
     /* Form styles */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } .modal { padding: 28px 20px; } }
+    @media (max-width: 540px) {
+      .form-row { grid-template-columns: 1fr; }
+      .modal { padding: 24px 16px; border-radius: 16px; }
+      .modal h2 { font-size: 28px; }
+    }
     label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
     input, select {
       background: rgba(255,255,255,0.06);
@@ -592,7 +598,7 @@
             <span>How much can I earn?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-answer">50% of every membership you bring, every month it stays active.</div>
+          <div class="faq-answer">50% of every membership you bring. Every month. Forever.</div>
         </div>
 
         <div class="faq-item">
@@ -706,8 +712,8 @@
             </div>
           </div>
           <div class="section-divider">
-            Your social profiles
-            <div class="section-divider-sub">Add the ones you use. A handle or a link is enough.</div>
+            Your social profiles *
+            <div class="section-divider-sub">Add at least one. A handle or a link is enough.</div>
           </div>
 
           <div class="form-row">
@@ -752,12 +758,12 @@
           </div>
 
           <div class="checkbox-row">
-            <input type="checkbox" id="f-agree" name="agree" />
+            <input type="checkbox" id="f-agree" name="agree" required />
             <label for="f-agree">
               I have read and agree to the
               <a href="../affiliate-agreement.pdf" target="_blank" rel="noopener">Affiliate Program Agreement</a>
               and
-              <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+              <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. *
             </label>
           </div>
 
@@ -863,13 +869,18 @@
     var form = document.getElementById('affiliate-form');
     var submitBtn = document.getElementById('btn-submit');
     var checkbox = document.getElementById('f-agree');
+    var socialFields = ['f-ig','f-tt','f-yt','f-sub','f-pod','f-web','f-li','f-other'];
     function checkForm() {
-      var required = form.querySelectorAll('[required]');
+      var required = form.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]');
       var allFilled = true;
       required.forEach(function(el) {
         if (!el.value.trim()) allFilled = false;
       });
-      submitBtn.disabled = !(checkbox.checked && allFilled);
+      var hasSocial = socialFields.some(function(id) {
+        var el = document.getElementById(id);
+        return el && el.value.trim().length > 0;
+      });
+      submitBtn.disabled = !(checkbox.checked && allFilled && hasSocial);
     }
     form.addEventListener('input', checkForm);
     form.addEventListener('change', checkForm);
