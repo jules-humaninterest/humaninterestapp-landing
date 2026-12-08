@@ -1,17 +1,7 @@
-const { google } = require('googleapis');
-const { Resend } = require('resend');
-const { createCipheriv, randomBytes } = require('crypto');
+// No external dependencies - uses only Node.js built-ins
+const { createCipheriv, randomBytes, createSign } = require('crypto');
 const { Readable } = require('stream');
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-function getAuthClient() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-  return new google.auth.GoogleAuth({
-    credentials,
-    scopes: ['https://www.googleapis.com/auth/drive.file'],
-  });
-}
+const https = require('https');
 
 function encrypt(text) {
   const key = Buffer.from(process.env.ENCRYPTION_KEY, 'hex');
@@ -22,14 +12,112 @@ function encrypt(text) {
   return Buffer.concat([iv, authTag, encrypted]).toString('base64');
 }
 
+function base64url(buf) {
+  return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+}
+
+async function getGoogleToken(credentials, scope) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64url(Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claim = base64url(Buffer.from(JSON.stringify({
+    iss: credentials.client_email,
+    scope,
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: now + 3600,
+    iat: now,
+  })));
+  const sign = createSign('RSA-SHA256');
+  sign.update(`${header}.${claim}`);
+  const sig = base64url(sign.sign(credentials.private_key));
+  const jwt = `${header}.${claim}.${sig}`;
+
+  const body = `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}`;
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'oauth2.googleapis.com',
+      path: '/token',
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) },
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => {
+        const json = JSON.parse(data);
+        if (json.access_token) resolve(json.access_token);
+        else reject(new Error('Token error: ' + data));
+      });
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+async function uploadToDrive(token, folderId, fileName, mimeType, fileBuffer) {
+  const metadata = JSON.stringify({ name: fileName, parents: folderId ? [folderId] : [] });
+  const boundary = '-------boundary';
+  const body = Buffer.concat([
+    Buffer.from(`--${boundary}\r\nContent-Type: application/json\r\n\r\n`),
+    Buffer.from(metadata),
+    Buffer.from(`\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`),
+    fileBuffer,
+    Buffer.from(`\r\n--${boundary}--`),
+  ]);
+
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'www.googleapis.com',
+      path: '/upload/drive/v3/files?uploadType=multipart',
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': `multipart/related; boundary=${boundary}`,
+        'Content-Length': body.length,
+      },
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => resolve(JSON.parse(data)));
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+async function sendEmail(apiKey, to, subject, html) {
+  const body = JSON.stringify({ from: 'Human Interest <support@humaninterestapp.com>', to, subject, html });
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'api.resend.com',
+      path: '/emails',
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(body),
+      },
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => resolve(data));
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    // Read JSON body
-    const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
-    const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    const body = await new Promise((resolve, reject) => {
+      const chunks = [];
+      req.on('data', c => chunks.push(c));
+      req.on('end', () => { try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch(e) { reject(e); } });
+      req.on('error', reject);
+    });
 
     const { email, bankName, accountNumber, routingSwift, fileBase64, fileName, fileMime } = body;
 
@@ -40,7 +128,6 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Tax file is required' });
     }
 
-    // Validate file type
     const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
     const allowedExts = ['.pdf', '.jpg', '.jpeg', '.png'];
     const ext = '.' + fileName.split('.').pop().toLowerCase();
@@ -53,46 +140,31 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'File too large. Max 10MB.' });
     }
 
-    // Encrypt bank data
-    const encryptedData = encrypt(JSON.stringify({ bankName, accountNumber, routingSwift }));
-
-    // Upload to Google Drive
-    const auth = getAuthClient();
-    const drive = google.drive({ version: 'v3', auth });
+    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+    const token = await getGoogleToken(credentials, 'https://www.googleapis.com/auth/drive.file');
     const folderId = process.env.DRIVE_FOLDER_ID;
-    const parents = folderId ? [folderId] : [];
 
-    // Upload tax file with random name
-    await drive.files.create({
-      requestBody: { name: randomBytes(16).toString('hex') + ext, parents },
-      media: { mimeType: fileMime, body: Readable.from(fileBuffer) },
-    });
+    // Upload tax file
+    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + ext, fileMime, fileBuffer);
 
     // Upload encrypted bank data
-    await drive.files.create({
-      requestBody: { name: randomBytes(16).toString('hex') + '.enc', parents },
-      media: { mimeType: 'application/octet-stream', body: Readable.from(Buffer.from(encryptedData)) },
-    });
+    const encryptedData = encrypt(JSON.stringify({ bankName, accountNumber, routingSwift }));
+    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + '.enc', 'application/octet-stream', Buffer.from(encryptedData));
 
-    // Send emails
-    await resend.emails.send({
-      from: 'Human Interest <support@humaninterestapp.com>',
-      to: email,
-      subject: 'Your setup is complete — Human Interest',
-      html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
+    const apiKey = process.env.RESEND_API_KEY;
+
+    await sendEmail(apiKey, email, 'Your setup is complete — Human Interest',
+      `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
         <h2>Setup Complete ✓</h2>
         <p>We've securely received your banking and tax information. Your account setup is now complete.</p>
         <p>Our team will reach out within 2–3 business days with next steps.</p>
         <p style="color:#666;font-size:14px;">— The Human Interest Team</p>
-      </div>`,
-    });
+      </div>`
+    );
 
-    await resend.emails.send({
-      from: 'Human Interest App <support@humaninterestapp.com>',
-      to: 'support@humaninterestapp.com',
-      subject: `Setup completed: ${email}`,
-      html: `<p>Affiliate <strong>${email}</strong> completed account setup. Files saved securely to Drive.</p>`,
-    });
+    await sendEmail(apiKey, 'support@humaninterestapp.com', `Setup completed: ${email}`,
+      `<p>Affiliate <strong>${email}</strong> completed account setup. Files saved securely to Drive.</p>`
+    );
 
     return res.status(200).json({ success: true });
   } catch (err) {
