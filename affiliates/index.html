@@ -1,174 +1,1029 @@
-// No external dependencies - uses only Node.js built-ins
-const { createCipheriv, randomBytes, createSign } = require('crypto');
-const { Readable } = require('stream');
-const https = require('https');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi. Affiliate Program — Refer once, get paid every month.</title>
+  <meta name="description" content="Earn 50% recurring commission. Every membership you bring. Every month. Forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS (match main site) ── */
+    :root {
+      --bg: #000;
+      --text: #fff;
+      --muted: rgba(255,255,255,0.7);
+      --soft: rgba(255,255,255,0.45);
+      --line: rgba(255,255,255,0.08);
+      --yellow: #F6A719;
+      --pink: #E50479;
+    }
 
-function encrypt(text) {
-  const key = Buffer.from(process.env.ENCRYPTION_KEY, 'hex');
-  const iv = randomBytes(16);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  return Buffer.concat([iv, authTag, encrypted]).toString('base64');
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-function base64url(buf) {
-  return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-}
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    body { display: flex; flex-direction: column; min-height: 100vh; padding-top: 52px; }
 
-async function getGoogleToken(credentials, scope) {
-  const now = Math.floor(Date.now() / 1000);
-  const header = base64url(Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
-  const claim = base64url(Buffer.from(JSON.stringify({
-    iss: credentials.client_email,
-    scope,
-    aud: 'https://oauth2.googleapis.com/token',
-    exp: now + 3600,
-    iat: now,
-  })));
-  const sign = createSign('RSA-SHA256');
-  sign.update(`${header}.${claim}`);
-  const sig = base64url(sign.sign(credentials.private_key));
-  const jwt = `${header}.${claim}.${sig}`;
+    /* ── NAV (identical to main site) ── */
+    .site-nav {
+      width: 100%; background: #000;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    }
+    .site-nav-inner {
+      max-width: 900px; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; height: 52px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      white-space: nowrap; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid transparent; transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); border-color: rgba(255,255,255,0.12); }
+    @media (max-width: 768px) {
+      .nav-links a { font-size: 10px; padding: 6px 3px; }
+    }
 
-  const body = `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}`;
-  return new Promise((resolve, reject) => {
-    const req = https.request({
-      hostname: 'oauth2.googleapis.com',
-      path: '/token',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) },
-    }, (res) => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => {
-        const json = JSON.parse(data);
-        if (json.access_token) resolve(json.access_token);
-        else reject(new Error('Token error: ' + data));
+    /* ── SHARED SECTION ── */
+    .section {
+      padding: 80px 60px;
+      border-top: 1px solid var(--line);
+    }
+    .section-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 40px;
+    }
+    @media (max-width: 768px) {
+      .section { padding: 56px 20px; }
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .hi-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 72px; color: var(--yellow);
+      line-height: 1.0; text-transform: uppercase; margin: 0;
+    }
+    @media (max-width: 768px) {
+      .hi-title { font-size: 40px; }
+    }
+    .hi-label {
+      font-size: 12px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--soft);
+    }
+    .hi-body {
+      font-size: 15px; color: var(--muted); line-height: 1.75;
+    }
+    .section-heading {
+      font-family: 'Anton', sans-serif;
+      font-size: 40px; color: var(--yellow);
+      text-transform: uppercase; margin: 0;
+    }
+    @media (max-width: 768px) {
+      .section-heading { font-size: 28px; }
+    }
+
+    /* ── PILL BUTTON (Apply now) ── */
+    .btn-apply {
+      display: inline-block;
+      font-size: 14px; font-weight: 600;
+      color: var(--yellow);
+      background: rgba(246,167,25,0.14);
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      padding: 10px 24px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+    .btn-apply:hover { background: rgba(246,167,25,0.26); }
+
+    /* ── HERO ── */
+    .hero-section {
+      padding: 80px 60px 60px;
+      border-top: none;
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 48px; align-items: center;
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 20px; }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 64px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.0; margin: 0;
+    }
+    .hero-phones { width: 100%; height: auto; display: block; border-radius: 16px; }
+    @media (max-width: 768px) {
+      .hero-section { padding: 48px 20px 40px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-title { font-size: 40px; }
+    }
+
+    /* ── HOW IT WORKS CARDS ── */
+    .how-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .how-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .how-card-num { font-size: 11px; letter-spacing: 0.1em; color: var(--soft); }
+    .how-card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .how-card-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 768px) {
+      .how-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .how-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── PILL CHIPS ── */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 13px; color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px; padding: 6px 14px;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .fifty-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      border-radius: 16px; padding: 36px 40px;
+      display: flex; align-items: center; gap: 24px;
+    }
+    .fifty-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 96px; color: var(--yellow);
+      line-height: 1; flex-shrink: 0;
+    }
+    .fifty-text h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .fifty-text p { font-size: 14px; color: var(--muted); }
+    .what-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .what-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px; padding: 20px;
+    }
+    .what-card h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .what-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    @media (max-width: 768px) {
+      .fifty-card { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .fifty-num { font-size: 64px; }
+      .what-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .what-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── RESOURCES CARDS ── */
+    .resource-cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .resource-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .resource-card h4 { font-size: 15px; font-weight: 700; color: var(--text); }
+    .resource-card p { font-size: 13px; color: var(--muted); line-height: 1.55; flex: 1; }
+    .resource-card a {
+      font-size: 13px; color: var(--yellow);
+      text-decoration: none; border-bottom: 1px solid rgba(246,167,25,0.3);
+      padding-bottom: 1px; align-self: flex-start;
+    }
+    .resource-card a:hover { border-bottom-color: var(--yellow); }
+    @media (max-width: 768px) {
+      .resource-cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .resource-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── FAQ ACCORDION ── */
+    .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-btn {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-family: inherit; font-size: 15px; font-weight: 500;
+      text-align: left; padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; gap: 16px;
+    }
+    .faq-btn:hover { color: var(--yellow); }
+    .faq-icon { font-size: 18px; color: var(--yellow); flex-shrink: 0; line-height: 1; }
+    .faq-answer {
+      font-size: 14px; color: var(--muted); line-height: 1.65;
+      padding: 0 0 20px; display: none;
+      max-width: 680px;
+    }
+    .faq-answer.open { display: block; }
+
+    /* ── FINAL CTA ── */
+    .cta-section {
+      padding: 100px 60px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+    .cta-inner {
+      max-width: 600px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .cta-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.0;
+    }
+    .cta-contact {
+      font-size: 13px; color: var(--soft);
+    }
+    .cta-contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .cta-contact a:hover { color: var(--text); }
+    @media (max-width: 768px) {
+      .cta-section { padding: 64px 20px; }
+      .cta-title { font-size: 36px; }
+    }
+
+    /* ── APPLICATION FORM MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88); z-index: 2000;
+      align-items: center; justify-content: center;
+      padding: 20px; overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #111; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 48px;
+      width: 100%; max-width: 600px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; color: var(--muted);
+      font-size: 24px; cursor: pointer; line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 36px; color: var(--yellow);
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+    /* Form styles */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } .modal { padding: 28px 20px; } }
+    label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+    input, select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 12px 14px;
+      color: var(--text); font-family: inherit; font-size: 14px;
+      outline: none; transition: border-color 0.15s; width: 100%;
+    }
+    input:focus, select:focus { border-color: rgba(246,167,25,0.5); }
+    input::placeholder { color: rgba(255,255,255,0.25); }
+    select option { background: #222; }
+    .section-divider {
+      font-size: 13px; font-weight: 600; color: var(--text);
+      margin: 28px 0 16px; border-top: 1px solid var(--line); padding-top: 24px;
+    }
+    .section-divider-sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 400; }
+
+    .checkbox-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 24px; margin-top: 8px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px; height: 18px; min-width: 18px; flex-shrink: 0;
+      margin-top: 2px; accent-color: var(--yellow);
+    }
+    .checkbox-row label {
+      font-size: 13px; color: var(--muted); text-transform: none;
+      letter-spacing: 0; cursor: pointer; line-height: 1.55;
+    }
+    .checkbox-row label a { color: var(--yellow); text-decoration: none; }
+    .checkbox-row label a:hover { text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%; padding: 14px;
+      background: rgba(246,167,25,0.14);
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      color: var(--yellow); font-family: inherit;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .btn-submit:hover:not(:disabled) { background: rgba(246,167,25,0.26); }
+    .btn-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ── CONFIRMATION SCREENS ── */
+    .confirm-screen {
+      display: none; text-align: center;
+      flex-direction: column; align-items: center; gap: 20px;
+    }
+    .confirm-screen.active { display: flex; }
+    .confirm-logo {
+      display: flex; justify-content: center; align-items: center;
+      margin-bottom: 4px;
+    }
+    .confirm-logo img {
+      height: 140px; width: auto; display: block;
+    }
+    .confirm-screen h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 36px; color: var(--yellow);
+      text-transform: uppercase; letter-spacing: 0.01em;
+    }
+    .confirm-screen p { font-size: 15px; color: var(--muted); line-height: 1.65; max-width: 440px; }
+    .btn-continue {
+      font-size: 14px; color: var(--yellow);
+      background: rgba(246,167,25,0.14);
+      border: 1px solid var(--yellow);
+      border-radius: 999px; padding: 10px 24px;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-continue:hover { background: rgba(246,167,25,0.26); }
+
+    /* ── FOOTER (identical to main site) ── */
+    footer {
+      margin-top: auto; background: #000;
+      padding: 40px 20px 48px;
+      text-align: center; border-top: 1px solid var(--line);
+    }
+    .footer-inner { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .footer-email { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .footer-email:hover { color: var(--text); }
+    .footer-company { font-size: 13px; color: var(--soft); }
+    .footer-links { margin-top: 4px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px; color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid transparent; padding-bottom: 2px;
+    }
+    .footer-links a:hover { color: var(--text); border-bottom-color: rgba(255,255,255,0.4); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#for-hosts">For Hosts</a>
+        <a href="/#team">Team</a>
+        <a href="/#download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero-section">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hi-label">The <span style="color:var(--yellow);">Hi</span> Affiliate Program</p>
+        <h1 class="hero-title">Refer once,<br>get paid every month.</h1>
+        <p class="hi-body">Earn 50% recurring commission. Every membership you bring. Every month. Forever.</p>
+        <p class="hi-body" style="color:var(--text); font-size:14px; border-left:2px solid var(--yellow); padding-left:14px; margin-top:-8px;"><span style="color:var(--yellow); font-weight:600;">Hi.</span> Human Interest is a verified platform for real-world connection in New York. Dating, friendship, community, and everything in between.</p>
+        <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
+      </div>
+      <div>
+        <img src="../hero-phones.png" alt="Hi app screens showing city feed, earnings dashboard, and popular content" class="hero-phones" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">How it works</h2>
+      <div class="how-cards">
+        <div class="how-card">
+          <span class="how-card-num">01</span>
+          <p class="how-card-title">Apply</p>
+          <p class="how-card-body">Fill in one short form. It takes about two minutes.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-card-num">02</span>
+          <p class="how-card-title">Get approved</p>
+          <p class="how-card-body">Our team reviews your application and welcomes you by email.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-card-num">03</span>
+          <p class="how-card-title">Set up your account</p>
+          <p class="how-card-body">Create your <span style="color:var(--yellow);">Hi</span> profile and add your payout details.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-card-num">04</span>
+          <p class="how-card-title">Share &amp; earn</p>
+          <p class="how-card-body">Get your personal link, code and QR, and earn 50% every month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOR THE PEOPLE ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">For the people New York listens to.</h2>
+      <div class="chips">
+        <span class="chip">Creators</span>
+        <span class="chip">Podcasters &amp; writers</span>
+        <span class="chip">Matchmakers &amp; coaches</span>
+        <span class="chip">Fitness &amp; wellness</span>
+        <span class="chip">Event organizers</span>
+        <span class="chip">City guides</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT YOU GET ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">What you get</h2>
+      <div class="fifty-card">
+        <div class="fifty-num">50%</div>
+        <div class="fifty-text">
+          <h3>Recurring commission</h3>
+          <p>Bring them in once. Earn forever.</p>
+        </div>
+      </div>
+      <div class="what-cards">
+        <div class="what-card">
+          <h4>Your affiliate dashboard</h4>
+          <p>Track your referrals and earnings in the <span style="color:var(--yellow);">Hi</span> app.</p>
+        </div>
+        <div class="what-card">
+          <h4>Personal referral tools</h4>
+          <p>Your own link, referral code and QR code.</p>
+        </div>
+        <div class="what-card">
+          <h4>Creative resources</h4>
+          <p>Brand kit, creator brief and ready-to-use assets.</p>
+        </div>
+        <div class="what-card" style="border-color:rgba(246,167,25,0.3); background:rgba(246,167,25,0.06);">
+          <h4 style="color:var(--yellow);">Free first month for your audience</h4>
+          <p>Everyone you refer gets their first month free. An easy yes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SHARE HI ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">Share <span style="color:var(--yellow); text-transform:none;">Hi</span> wherever you create.</h2>
+      <div class="chips">
+        <span class="chip">Instagram</span>
+        <span class="chip">TikTok</span>
+        <span class="chip">YouTube</span>
+        <span class="chip">Newsletters</span>
+        <span class="chip">Podcasts</span>
+        <span class="chip">Blogs &amp; websites</span>
+        <span class="chip">Group chats</span>
+        <span class="chip">In-person events</span>
+        <span class="chip">Substack</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESOURCES ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">Everything you need to get started.</h2>
+      <div class="resource-cards">
+        <div class="resource-card">
+          <h4>Brand Kit</h4>
+          <p>Logos, colors, typography and brand guidelines.</p>
+          <!-- Set BRAND_KIT_URL to your file URL, or remove the <a> if not ready -->
+          <a href="#" id="link-brand-kit">Download brand kit ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Creator Brief</h4>
+          <p>Content ideas, hooks and messaging examples.</p>
+          <a href="#" id="link-creator-brief">View creator brief ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Media Assets</h4>
+          <p>App screenshots, images and stories.</p>
+          <a href="/press" id="link-media-assets">Explore media assets ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Manifesto</h4>
+          <p>Who we are, what we believe in and why we exist.</p>
+          <a href="/#about" id="link-manifesto">Read our manifesto ›</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">Got questions?</h2>
+      <div class="faq-list" role="list">
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Who can become an affiliate?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Creators, podcasters, writers, coaches, instructors, event organizers and city guides whose audience trusts their recommendations.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Do I need a large social media following?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">No. We care about the trust you have with your audience more than its size.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I become an affiliate?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Fill in one short application. Once approved, you'll get an email with everything you need to set up your affiliate account.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I get my referral link?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Once your affiliate account is set up, your personal link, code and QR appear in the <span style="color:var(--yellow);">Hi</span> app.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I track my referrals?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Your affiliate dashboard in the <span style="color:var(--yellow);">Hi</span> app shows who joined with your code and what you have earned.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How much can I earn?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">50% of every membership you bring, every month it stays active.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Can I create my own content?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Yes. Share <span style="color:var(--yellow);">Hi</span> in your own voice. Our brand kit and creator brief are there to help.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Is being an affiliate the same as being a host?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">No. You need a profile in the <span style="color:var(--yellow);">Hi</span> app, but affiliates don't have a Host badge or their own channel.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Where can I get promotional materials?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">In the resources section on this page: brand kit, creator brief, media assets and our manifesto.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How will I get paid?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Commissions are paid monthly by bank transfer, on the 15th of the following month. You'll need to complete the account setup with your bank details before your first payment.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Is it free to join?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Yes. There are no fees, no minimums, and no cost to become a <span style="color:var(--yellow);">Hi</span> affiliate.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>When can I start sharing?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">As soon as you're approved. Memberships open to the public on January 21, 2027 — the earlier you share, the more founding members you'll bring in.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Refer once.<br>Get paid every month.</h2>
+      <p class="hi-body">Apply in two minutes.</p>
+      <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
+      <p class="cta-contact">Have questions? <a href="mailto:support@humaninterestapp.com">Get in touch.</a></p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <a class="footer-email" href="mailto:info@humaninterestapp.com">info@humaninterestapp.com</a>
+      <div class="footer-company">Human Interest Group, Inc.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms and Conditions</a>
+        <a href="/community-guidelines.html">Community Guidelines</a>
+        <a href="/child-safety.html">Child Safety</a>
+        <a href="mailto:support@humaninterestapp.com">Support</a>
+        <a href="mailto:support@humaninterestapp.com">Contact</a>
+        <a href="/affiliates">Affiliate Program</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+
+      <!-- STEP 1: Application form -->
+      <div id="step-form">
+        <h2 id="modal-title">Become a <span style="color:var(--yellow);">Hi</span> affiliate.</h2>
+        <p class="modal-sub">Tell us a little about you. It takes about two minutes.</p>
+
+        <form id="affiliate-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Full name *</label>
+              <input type="text" id="f-name" name="full_name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email address *</label>
+              <input type="email" id="f-email" name="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-phone">Phone number *</label>
+              <input type="tel" id="f-phone" name="phone" required placeholder="+1 212 555 0100" />
+            </div>
+            <div class="form-group">
+              <label for="f-city">City *</label>
+              <input type="text" id="f-city" name="city" required placeholder="New York" />
+            </div>
+          </div>
+          <div class="section-divider">
+            Your social profiles
+            <div class="section-divider-sub">Add the ones you use. A handle or a link is enough.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-ig">Instagram</label>
+              <input type="text" id="f-ig" name="instagram" placeholder="@handle or link" />
+            </div>
+            <div class="form-group">
+              <label for="f-tt">TikTok</label>
+              <input type="text" id="f-tt" name="tiktok" placeholder="@handle or link" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-yt">YouTube</label>
+              <input type="text" id="f-yt" name="youtube" placeholder="Channel link" />
+            </div>
+            <div class="form-group">
+              <label for="f-sub">Substack / Newsletter</label>
+              <input type="text" id="f-sub" name="substack" placeholder="Link" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-pod">Podcast</label>
+              <input type="text" id="f-pod" name="podcast" placeholder="Link" />
+            </div>
+            <div class="form-group">
+              <label for="f-web">Website / Blog</label>
+              <input type="url" id="f-web" name="website" placeholder="https://" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-li">LinkedIn</label>
+              <input type="text" id="f-li" name="linkedin" placeholder="Profile link" />
+            </div>
+            <div class="form-group">
+              <label for="f-other">Other</label>
+              <input type="text" id="f-other" name="other" placeholder="Anything else" />
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="f-agree" name="agree" />
+            <label for="f-agree">
+              I have read and agree to the
+              <a href="../affiliate-agreement.pdf" target="_blank" rel="noopener">Affiliate Program Agreement</a>
+              and
+              <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-submit" disabled>Submit application ›</button>
+        </form>
+      </div>
+
+      <!-- STEP 2: Confirmation -->
+      <div class="confirm-screen" id="step-confirm">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>Application received!</h2>
+        <p>Thank you for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program.</p>
+        <p>We're reviewing your application. Keep an eye on your inbox for the next steps.</p>
+        <button class="btn-continue" id="btn-continue">Continue ›</button>
+      </div>
+
+      <!-- STEP 3: Setup -->
+      <div class="confirm-screen" id="step-setup">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>You're approved!</h2>
+        <p>Welcome to the <span style="color:var(--yellow);">Hi</span> Affiliate Program. Set up your affiliate account in three quick steps.</p>
+        <div style="width:100%; text-align:left; margin-top:8px;">
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Step 1 — Create your Hi profile</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Download the app and create your personal profile.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px;">
+            <a href="https://apps.apple.com/us/app/human-interest-app/id6758516908" target="_blank" rel="noopener" style="font-size:13px; color:var(--yellow); border:1px solid var(--yellow); border-radius:999px; padding:8px 18px; text-decoration:none; background:rgba(246,167,25,0.1);">App Store ›</a>
+            <a href="https://play.google.com/store/apps/details?id=com.jeuxdevelopers.human_interest" target="_blank" rel="noopener" style="font-size:13px; color:var(--yellow); border:1px solid var(--yellow); border-radius:999px; padding:8px 18px; text-decoration:none; background:rgba(246,167,25,0.1);">Google Play ›</a>
+          </div>
+
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Step 2 — Your account information</p>
+          <div class="form-group"><label>Full legal name *</label><input type="text" id="setup-name" placeholder="Prefilled from application" /></div>
+          <div class="form-group"><label>Email address *</label><input type="email" id="setup-email" placeholder="Prefilled from application" /></div>
+          <div class="form-group"><label>Phone number used in the Hi app *</label><input type="tel" id="setup-phone" placeholder="+1 212 555 0100" /></div>
+          <p style="font-size:12px; color:var(--soft); margin-top:-12px; margin-bottom:16px;">Use the exact phone number you registered in the app, including the country code.</p>
+          <div class="form-group"><label>Hi app username *</label><input type="text" id="setup-username" placeholder="@username" /></div>
+          <div class="form-group" style="margin-bottom:28px;"><label>Legal billing address *</label><input type="text" id="setup-address" placeholder="123 Main St, New York, NY 10001" /></div>
+
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Step 3 — Payment &amp; tax information</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">So we can pay your commission. Your details are sent securely.</p>
+          <div class="form-group"><label>Account holder name *</label><input type="text" id="setup-holder" required placeholder="Full name as it appears on your bank account" /></div>
+          <div class="form-group"><label>Bank name *</label><input type="text" id="setup-bank" required placeholder="Bank of America" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Account number *</label><input type="text" id="setup-acct" required placeholder="••••••••" /></div>
+            <div class="form-group"><label>Routing number (US) / SWIFT (international) *</label><input type="text" id="setup-routing" required placeholder="021000021" /></div>
+          </div>
+          <div class="form-group">
+            <label>Tax form — W-9 if US-based, W-8BEN if outside the US *</label>
+            <div id="upload-zone" style="border:2px dashed rgba(255,255,255,0.15); border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:border-color 0.15s;" onclick="document.getElementById('tax-file').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+              <div style="font-size:24px; color:var(--soft); margin-bottom:8px;">⬆</div>
+              <span id="upload-label" style="font-size:13px; color:rgba(255,255,255,0.3);">Choose file</span>
+              <input type="file" id="tax-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="showFileName(this)" />
+            </div>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="submitSetup()">Complete affiliate setup ›</button>
+      </div>
+
+      <!-- STEP 4: Done -->
+      <div class="confirm-screen" id="step-done">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>You're all set!</h2>
+        <p>We've received your details.</p>
+        <p>We'll email you as soon as your affiliate link is ready to share.</p>
+      </div>
+
+    </div><!-- /.modal -->
+  </div><!-- /.modal-overlay -->
+
+  <script>
+    // ── Resource link config — set URLs here, leave '#' to hide ──
+    var RESOURCE_LINKS = {
+      'link-brand-kit':     '',   // e.g. '../brand-kit.zip'
+      'link-creator-brief': '',   // e.g. '../creator-brief.pdf'
+      'link-media-assets':  '/press',
+      'link-manifesto':     '/#about'
+    };
+    Object.keys(RESOURCE_LINKS).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var url = RESOURCE_LINKS[id];
+      if (!url || url === '#') { el.style.display = 'none'; }
+      else { el.href = url; }
+    });
+
+    // ── Modal open / close ──
+    function openModal(e) {
+      if (e) e.preventDefault();
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── Enable submit only when checkbox checked + required fields filled ──
+    var form = document.getElementById('affiliate-form');
+    var submitBtn = document.getElementById('btn-submit');
+    var checkbox = document.getElementById('f-agree');
+    function checkForm() {
+      var required = form.querySelectorAll('[required]');
+      var allFilled = true;
+      required.forEach(function(el) {
+        if (!el.value.trim()) allFilled = false;
+      });
+      submitBtn.disabled = !(checkbox.checked && allFilled);
+    }
+    form.addEventListener('input', checkForm);
+    form.addEventListener('change', checkForm);
+
+    // ── Form submit → POST to /api/apply ──
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var applicantName  = document.getElementById('f-name').value.trim();
+      var applicantEmail = document.getElementById('f-email').value.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName:     applicantName,
+          email:        applicantEmail,
+          phone:        document.getElementById('f-phone').value.trim(),
+          country:      document.getElementById('f-city').value.trim(),
+          basedInNyc:   'yes',
+          platform:     [
+            document.getElementById('f-ig').value.trim(),
+            document.getElementById('f-tt').value.trim(),
+            document.getElementById('f-yt').value.trim(),
+            document.getElementById('f-sub').value.trim(),
+            document.getElementById('f-pod').value.trim(),
+            document.getElementById('f-web').value.trim(),
+            document.getElementById('f-li').value.trim(),
+            document.getElementById('f-other').value.trim()
+          ].filter(Boolean).join(', ') || 'Not specified',
+          audienceSize: '',
+          niche:        '',
+          whyPartner:   ''
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.success) {
+          document.getElementById('setup-name').value  = applicantName;
+          document.getElementById('setup-email').value = applicantEmail;
+          showStep('step-confirm');
+        } else {
+          alert('Something went wrong. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit application ›';
+        }
+      })
+      .catch(function() {
+        alert('Something went wrong. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit application ›';
       });
     });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
 
-async function uploadToDrive(token, folderId, fileName, mimeType, fileBuffer) {
-  const metadata = JSON.stringify({ name: fileName, parents: folderId ? [folderId] : [] });
-  const boundary = '-------boundary';
-  const body = Buffer.concat([
-    Buffer.from(`--${boundary}\r\nContent-Type: application/json\r\n\r\n`),
-    Buffer.from(metadata),
-    Buffer.from(`\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`),
-    fileBuffer,
-    Buffer.from(`\r\n--${boundary}--`),
-  ]);
-
-  return new Promise((resolve, reject) => {
-    const req = https.request({
-      hostname: 'www.googleapis.com',
-      path: '/upload/drive/v3/files?uploadType=multipart',
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': `multipart/related; boundary=${boundary}`,
-        'Content-Length': body.length,
-      },
-    }, (res) => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => resolve(JSON.parse(data)));
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
-
-async function sendEmail(apiKey, to, subject, html) {
-  const body = JSON.stringify({ from: 'Human Interest <support@humaninterestapp.com>', to, subject, html });
-  return new Promise((resolve, reject) => {
-    const req = https.request({
-      hostname: 'api.resend.com',
-      path: '/emails',
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(body),
-      },
-    }, (res) => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => resolve(data));
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
-
-module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-
-  try {
-    const body = await new Promise((resolve, reject) => {
-      const chunks = [];
-      req.on('data', c => chunks.push(c));
-      req.on('end', () => { try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch(e) { reject(e); } });
-      req.on('error', reject);
+    // ── Confirmation → setup (after 4 s or on click) ──
+    var autoTimer;
+    document.getElementById('btn-continue').addEventListener('click', function() {
+      clearTimeout(autoTimer);
+      showStep('step-setup');
     });
 
-    const { email, bankName, accountNumber, routingSwift, fileBase64, fileName, fileMime } = body;
+    // ── Setup submit → POST to /api/setup ──
+    function submitSetup() {
+      var taxFile = document.getElementById('tax-file').files[0];
+      if (!taxFile) { alert('Please upload your tax form (W-9 or W-8BEN).'); return; }
 
-    if (!email || !bankName || !accountNumber || !routingSwift) {
-      return res.status(400).json({ error: 'Missing required fields' });
+      var setupBtn = document.querySelector('#step-setup .btn-submit');
+      setupBtn.disabled = true;
+      setupBtn.textContent = 'Sending…';
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var base64 = e.target.result.split(',')[1];
+        fetch('/api/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email:         document.getElementById('setup-email').value.trim(),
+            bankName:      document.getElementById('setup-bank').value.trim(),
+            accountNumber: document.getElementById('setup-acct').value.trim(),
+            routingSwift:  document.getElementById('setup-routing').value.trim(),
+            fileBase64:    base64,
+            fileName:      taxFile.name,
+            fileMime:      taxFile.type,
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.success) {
+            showStep('step-done');
+          } else {
+            alert('Something went wrong. Please try again.');
+            setupBtn.disabled = false;
+            setupBtn.textContent = 'Complete affiliate setup ›';
+          }
+        })
+        .catch(function() {
+          alert('Something went wrong. Please try again.');
+          setupBtn.disabled = false;
+          setupBtn.textContent = 'Complete affiliate setup ›';
+        });
+      };
+      reader.readAsDataURL(taxFile);
     }
-    if (!fileBase64 || !fileName || !fileMime) {
-      return res.status(400).json({ error: 'Tax file is required' });
+
+    function showStep(stepId) {
+      ['step-form','step-confirm','step-setup','step-done'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (id === stepId) {
+          el.classList.add('active');
+          if (id === 'step-confirm') {
+            autoTimer = setTimeout(function() { showStep('step-setup'); }, 4000);
+          }
+        } else {
+          el.classList.remove('active');
+          if (id === 'step-form') el.style.display = 'none';
+        }
+      });
+      if (stepId !== 'step-form') document.getElementById('step-form').style.display = 'none';
     }
 
-    const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-    const allowedExts = ['.pdf', '.jpg', '.jpeg', '.png'];
-    const ext = '.' + fileName.split('.').pop().toLowerCase();
-    if (!allowedTypes.includes(fileMime) || !allowedExts.includes(ext)) {
-      return res.status(400).json({ error: 'Invalid file type. Only PDF, JPG, PNG allowed.' });
+    // ── Tax file upload UI ──
+    function showFileName(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('upload-label').textContent = input.files[0].name;
+        document.getElementById('upload-zone').style.borderColor = 'rgba(246,167,25,0.5)';
+      }
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      var input = document.getElementById('tax-file');
+      input.files = e.dataTransfer.files;
+      showFileName(input);
     }
 
-    const fileBuffer = Buffer.from(fileBase64, 'base64');
-    if (fileBuffer.length > 10 * 1024 * 1024) {
-      return res.status(400).json({ error: 'File too large. Max 10MB.' });
+    // ── FAQ accordion ──
+    function toggleFaq(btn) {
+      var answer = btn.nextElementSibling;
+      var icon   = btn.querySelector('.faq-icon');
+      var isOpen = answer.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
+      document.querySelectorAll('.faq-btn').forEach(function(b) {
+        b.setAttribute('aria-expanded','false');
+        b.querySelector('.faq-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        answer.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        icon.textContent = '−';
+      }
     }
+  </script>
 
-    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-    const token = await getGoogleToken(credentials, 'https://www.googleapis.com/auth/drive.file');
-    const folderId = process.env.DRIVE_FOLDER_ID;
-
-    // Upload tax file
-    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + ext, fileMime, fileBuffer);
-
-    // Upload encrypted bank data
-    const encryptedData = encrypt(JSON.stringify({ bankName, accountNumber, routingSwift }));
-    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + '.enc', 'application/octet-stream', Buffer.from(encryptedData));
-
-    const apiKey = process.env.RESEND_API_KEY;
-
-    await sendEmail(apiKey, email, 'Your setup is complete — Human Interest',
-      `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
-        <h2>Setup Complete ✓</h2>
-        <p>We've securely received your banking and tax information. Your account setup is now complete.</p>
-        <p>Our team will reach out within 2–3 business days with next steps.</p>
-        <p style="color:#666;font-size:14px;">— The Human Interest Team</p>
-      </div>`
-    );
-
-    await sendEmail(apiKey, 'support@humaninterestapp.com', `Setup completed: ${email}`,
-      `<p>Affiliate <strong>${email}</strong> completed account setup. Files saved securely to Drive.</p>`
-    );
-
-    return res.status(200).json({ success: true });
-  } catch (err) {
-    console.error('setup error:', err.message);
-    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
-  }
-};
+</body>
+</html>
