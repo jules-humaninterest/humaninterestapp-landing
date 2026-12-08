@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     { "source": "/go", "destination": "/go/index.html" },
     { "source": "/go/", "destination": "/go/index.html" }
