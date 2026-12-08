@@ -777,7 +777,6 @@
         <h2>Application received!</h2>
         <p>Thank you for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program.</p>
         <p>We're reviewing your application. Keep an eye on your inbox for the next steps.</p>
-        <button class="btn-continue" id="btn-continue">Continue ›</button>
       </div>
 
       <!-- STEP 3: Setup -->
@@ -936,12 +935,7 @@
       });
     });
 
-    // ── Confirmation → setup (after 4 s or on click) ──
-    var autoTimer;
-    document.getElementById('btn-continue').addEventListener('click', function() {
-      clearTimeout(autoTimer);
-      showStep('step-setup');
-    });
+    // Step 3 (setup) is internal — only reached via direct link, not from confirmation screen
 
     // ── Setup submit → POST to /api/setup ──
     function submitSetup() {
