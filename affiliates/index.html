@@ -705,15 +705,6 @@
               <input type="text" id="f-city" name="city" required placeholder="New York" />
             </div>
           </div>
-          <div class="form-group">
-            <label for="f-nyc">Based in New York? *</label>
-            <select id="f-nyc" name="based_in_nyc" required>
-              <option value="">Select…</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-
           <div class="section-divider">
             Your social profiles
             <div class="section-divider-sub">Add the ones you use. A handle or a link is enough.</div>
@@ -899,6 +890,7 @@
           email:        applicantEmail,
           phone:        document.getElementById('f-phone').value.trim(),
           country:      document.getElementById('f-city').value.trim(),
+          basedInNyc:   'yes',
           platform:     [
             document.getElementById('f-ig').value.trim(),
             document.getElementById('f-tt').value.trim(),
