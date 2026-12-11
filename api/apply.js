@@ -72,6 +72,20 @@ module.exports = async function handler(req, res) {
   try {
     const { fullName, email, phone, country, platform, basedInNyc } = req.body;
 
+    // Each social profile on its own, cleaned and length-limited
+    const SOCIAL_KEYS = [
+      ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'],
+      ['substack', 'Substack / Newsletter'], ['podcast', 'Podcast'],
+      ['website', 'Website / Blog'], ['linkedin', 'LinkedIn'], ['other', 'Other'],
+    ];
+    const rawSocials = (req.body && typeof req.body.socials === 'object' && req.body.socials) || {};
+    const socials = {};
+    SOCIAL_KEYS.forEach(function (k) { socials[k[0]] = String(rawSocials[k[0]] || '').trim().slice(0, 300); });
+    const labeledPlatforms = SOCIAL_KEYS
+      .filter(function (k) { return socials[k[0]]; })
+      .map(function (k) { return k[1] + ': ' + socials[k[0]]; })
+      .join(' | ') || platform || 'Not specified';
+
     if (!fullName || !email) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
@@ -87,16 +101,16 @@ module.exports = async function handler(req, res) {
     // Ensure header row exists
     const existing = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
-      range: 'A1:H1',
+      range: 'A1:P1',
     });
 
     if (!existing.data.values || existing.data.values.length === 0) {
       await sheets.spreadsheets.values.update({
         spreadsheetId: sheetId,
-        range: 'A1:H1',
+        range: 'A1:P1',
         valueInputOption: 'USER_ENTERED',
         requestBody: {
-          values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Platforms', 'Status']],
+          values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Platforms', 'Status', 'Instagram', 'TikTok', 'YouTube', 'Substack / Newsletter', 'Podcast', 'Website / Blog', 'LinkedIn', 'Other']],
         },
       });
     }
@@ -104,8 +118,8 @@ module.exports = async function handler(req, res) {
     // Append application row
     await sheets.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'A:H',
-      valueInputOption: 'USER_ENTERED',
+      range: 'A:P',
+      valueInputOption: 'RAW',
       requestBody: {
         values: [[
           new Date().toISOString(),
@@ -114,8 +128,10 @@ module.exports = async function handler(req, res) {
           phone || '',
           country || '',
           basedInNyc || '',
-          platform || '',
+          labeledPlatforms,
           'Pending',
+          socials.instagram, socials.tiktok, socials.youtube, socials.substack,
+          socials.podcast, socials.website, socials.linkedin, socials.other,
         ]],
       },
     });
@@ -163,7 +179,9 @@ module.exports = async function handler(req, res) {
             <tr><td style="padding:8px;font-weight:bold;">Phone</td><td style="padding:8px;">${esc(phone) || '—'}</td></tr>
             <tr style="background:#f5f5f5;"><td style="padding:8px;font-weight:bold;">City</td><td style="padding:8px;">${esc(country) || '—'}</td></tr>
             <tr><td style="padding:8px;font-weight:bold;">Based in NYC</td><td style="padding:8px;">${esc(basedInNyc) || '—'}</td></tr>
-            <tr style="background:#f5f5f5;"><td style="padding:8px;font-weight:bold;">Platforms</td><td style="padding:8px;">${esc(platform) || '—'}</td></tr>
+            ${SOCIAL_KEYS.filter(function (k) { return socials[k[0]]; }).map(function (k) {
+              return '<tr><td style="padding:8px;font-weight:bold;">' + esc(k[1]) + '</td><td style="padding:8px;">' + esc(socials[k[0]]) + '</td></tr>';
+            }).join('') || '<tr><td style="padding:8px;font-weight:bold;">Platforms</td><td style="padding:8px;">—</td></tr>'}
           </table>
           <p style="color:#888;font-size:12px;">Submitted ${new Date().toUTCString()}</p>
         </div>
