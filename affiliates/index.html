@@ -782,8 +782,8 @@
       <!-- STEP 3: Setup -->
       <div class="confirm-screen" id="step-setup">
         <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
-        <h2>You're approved!</h2>
-        <p>Welcome to the <span style="color:var(--yellow);">Hi</span> Affiliate Program. Set up your affiliate account in three quick steps.</p>
+        <h2>Set up your account</h2>
+        <p>Thanks for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program. Complete the steps below to set up your affiliate account.</p>
         <div style="width:100%; text-align:left; margin-top:8px;">
           <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Step 1 — Create your Hi profile</p>
           <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Download the app and create your personal profile.</p>
@@ -941,6 +941,7 @@
     function submitSetup() {
       var taxFile = document.getElementById('tax-file').files[0];
       if (!taxFile) { alert('Please upload your tax form (W-9 or W-8BEN).'); return; }
+      if (taxFile.size > 3 * 1024 * 1024) { alert('Your file is too large. Please upload a PDF, JPG or PNG under 3 MB.'); return; }
 
       var setupBtn = document.querySelector('#step-setup .btn-submit');
       setupBtn.disabled = true;
@@ -954,6 +955,12 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email:         document.getElementById('setup-email').value.trim(),
+            token:         setupToken,
+            fullName:      document.getElementById('setup-name').value.trim(),
+            phone:         document.getElementById('setup-phone').value.trim(),
+            username:      document.getElementById('setup-username').value.trim(),
+            address:       document.getElementById('setup-address').value.trim(),
+            holderName:    document.getElementById('setup-holder').value.trim(),
             bankName:      document.getElementById('setup-bank').value.trim(),
             accountNumber: document.getElementById('setup-acct').value.trim(),
             routingSwift:  document.getElementById('setup-routing').value.trim(),
@@ -986,9 +993,6 @@
         var el = document.getElementById(id);
         if (id === stepId) {
           el.classList.add('active');
-          if (id === 'step-confirm') {
-            autoTimer = setTimeout(function() { showStep('step-setup'); }, 4000);
-          }
         } else {
           el.classList.remove('active');
           if (id === 'step-form') el.style.display = 'none';
@@ -996,6 +1000,20 @@
       });
       if (stepId !== 'step-form') document.getElementById('step-form').style.display = 'none';
     }
+
+    // ── Emailed setup link: /affiliates?setup=1&e=<email>&t=<token> ──
+    var setupToken = '';
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('setup') !== '1') return;
+      var e = params.get('e') || '';
+      setupToken = params.get('t') || '';
+      var emailInput = document.getElementById('setup-email');
+      emailInput.value = e;
+      emailInput.readOnly = true;
+      openModal();
+      showStep('step-setup');
+    })();
 
     // ── Tax file upload UI ──
     function showFileName(input) {
