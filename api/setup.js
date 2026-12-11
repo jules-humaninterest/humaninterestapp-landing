@@ -67,7 +67,7 @@ async function uploadToDrive(token, folderId, fileName, mimeType, fileBuffer) {
   return new Promise((resolve, reject) => {
     const req = https.request({
       hostname: 'www.googleapis.com',
-      path: '/upload/drive/v3/files?uploadType=multipart',
+      path: '/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true',
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -77,7 +77,14 @@ async function uploadToDrive(token, folderId, fileName, mimeType, fileBuffer) {
     }, (res) => {
       let data = '';
       res.on('data', c => data += c);
-      res.on('end', () => resolve(JSON.parse(data)));
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          let msg = 'status ' + res.statusCode;
+          try { msg += ' ' + JSON.parse(data).error.message; } catch (e) {}
+          return reject(new Error('Drive upload failed: ' + msg));
+        }
+        resolve(JSON.parse(data));
+      });
     });
     req.on('error', reject);
     req.write(body);
@@ -100,7 +107,14 @@ async function sendEmail(apiKey, to, subject, html) {
     }, (res) => {
       let data = '';
       res.on('data', c => data += c);
-      res.on('end', () => resolve(data));
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          let msg = 'status ' + res.statusCode;
+          try { msg += ' ' + JSON.parse(data).message; } catch (e) {}
+          return reject(new Error('Resend failed: ' + msg));
+        }
+        resolve(data);
+      });
     });
     req.on('error', reject);
     req.write(body);
