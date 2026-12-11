@@ -98,6 +98,45 @@ async function uploadToDrive(token, folderId, fileName, mimeType, fileBuffer) {
   });
 }
 
+async function createFolder(token, parentId, name) {
+  const body = JSON.stringify({
+    name,
+    mimeType: 'application/vnd.google-apps.folder',
+    parents: parentId ? [parentId] : [],
+  });
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'www.googleapis.com',
+      path: '/drive/v3/files?supportsAllDrives=true&fields=id',
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(body),
+      },
+    }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          let msg = 'status ' + res.statusCode;
+          try { msg += ' ' + JSON.parse(data).error.message; } catch (e) {}
+          return reject(new Error('Drive folder failed: ' + msg));
+        }
+        resolve(JSON.parse(data).id);
+      });
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+// Folder-safe label: letters, digits, spaces and . _ @ - only, max 70 chars
+function safeLabel(v) {
+  return String(v || '').replace(/[^\p{L}\p{N} ._@-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 70);
+}
+
 async function sendEmail(apiKey, to, subject, html) {
   const body = JSON.stringify({ from: 'Human Interest <support@humaninterestapp.com>', to, subject, html });
   return new Promise((resolve, reject) => {
@@ -174,18 +213,33 @@ module.exports = async function handler(req, res) {
     const token = await getGoogleToken(credentials, 'https://www.googleapis.com/auth/drive.file');
     const folderId = process.env.DRIVE_FOLDER_ID;
 
-    // Upload tax file
-    const storedTaxName = randomBytes(16).toString('hex') + ext;
-    await uploadToDrive(token, folderId, storedTaxName, fileMime, fileBuffer);
+    // One folder per affiliate, inside the main folder
+    const stamp = new Date().toISOString().slice(0, 10);
+    const label = safeLabel(fullName) || safeLabel(email.split('@')[0]) || 'affiliate';
+    const personFolder = await createFolder(token, folderId, `${label} - ${safeLabel(email)} - ${stamp}`);
 
-    // Upload encrypted bank data
+    // Tax form (server-chosen name, never the uploaded file name)
+    const storedTaxName = 'tax-form' + ext;
+    await uploadToDrive(token, personFolder, storedTaxName, fileMime, fileBuffer);
+
+    // Readable applicant info (no bank or tax data)
+    const info = [
+      'Full name: ' + (fullName || ''),
+      'Email: ' + email,
+      'Phone: ' + (phone || ''),
+      'Hi app username: ' + (username || ''),
+      'Billing address: ' + (address || ''),
+      'Submitted at: ' + new Date().toISOString(),
+    ].join('\n') + '\n';
+    await uploadToDrive(token, personFolder, 'applicant-info.txt', 'text/plain', Buffer.from(info, 'utf8'));
+
+    // Bank details: encrypted (AES-256-GCM), key lives only in ENCRYPTION_KEY
     const encryptedData = encrypt(JSON.stringify({
-      email, fullName, phone, username, address, holderName,
-      bankName, accountNumber, routingSwift,
+      email, holderName, bankName, accountNumber, routingSwift,
       taxFile: storedTaxName,
       submittedAt: new Date().toISOString(),
     }));
-    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + '.enc', 'application/octet-stream', Buffer.from(encryptedData));
+    await uploadToDrive(token, personFolder, 'bank-details.enc', 'application/octet-stream', Buffer.from(encryptedData));
 
     const apiKey = process.env.RESEND_API_KEY;
 
