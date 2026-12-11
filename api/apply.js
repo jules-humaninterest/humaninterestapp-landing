@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { fullName, email, phone, country, platform, basedInNyc } = req.body;
+    const { fullName, email, phone, country, basedInNyc } = req.body;
 
     // Each social profile on its own, cleaned and length-limited
     const SOCIAL_KEYS = [
@@ -81,10 +81,6 @@ module.exports = async function handler(req, res) {
     const rawSocials = (req.body && typeof req.body.socials === 'object' && req.body.socials) || {};
     const socials = {};
     SOCIAL_KEYS.forEach(function (k) { socials[k[0]] = String(rawSocials[k[0]] || '').trim().slice(0, 300); });
-    const labeledPlatforms = SOCIAL_KEYS
-      .filter(function (k) { return socials[k[0]]; })
-      .map(function (k) { return k[1] + ': ' + socials[k[0]]; })
-      .join(' | ') || platform || 'Not specified';
 
     if (!fullName || !email) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -101,16 +97,16 @@ module.exports = async function handler(req, res) {
     // Ensure header row exists
     const existing = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
-      range: 'A1:P1',
+      range: 'A1:O1',
     });
 
     if (!existing.data.values || existing.data.values.length === 0) {
       await sheets.spreadsheets.values.update({
         spreadsheetId: sheetId,
-        range: 'A1:P1',
+        range: 'A1:O1',
         valueInputOption: 'USER_ENTERED',
         requestBody: {
-          values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Platforms', 'Status', 'Instagram', 'TikTok', 'YouTube', 'Substack / Newsletter', 'Podcast', 'Website / Blog', 'LinkedIn', 'Other']],
+          values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Instagram', 'TikTok', 'YouTube', 'Substack / Newsletter', 'Podcast', 'Website / Blog', 'LinkedIn', 'Other', 'Status']],
         },
       });
     }
@@ -118,7 +114,7 @@ module.exports = async function handler(req, res) {
     // Append application row
     await sheets.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'A:P',
+      range: 'A:O',
       valueInputOption: 'RAW',
       requestBody: {
         values: [[
@@ -128,10 +124,9 @@ module.exports = async function handler(req, res) {
           phone || '',
           country || '',
           basedInNyc || '',
-          labeledPlatforms,
-          'Pending',
           socials.instagram, socials.tiktok, socials.youtube, socials.substack,
           socials.podcast, socials.website, socials.linkedin, socials.other,
+          'Pending',
         ]],
       },
     });
