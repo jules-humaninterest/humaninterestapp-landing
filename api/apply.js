@@ -34,13 +34,13 @@ module.exports = async function handler(req, res) {
     // Ensure header row exists
     const existing = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
-      range: 'Sheet1!A1:H1',
+      range: 'A1:H1',
     });
 
     if (!existing.data.values || existing.data.values.length === 0) {
       await sheets.spreadsheets.values.update({
         spreadsheetId: sheetId,
-        range: 'Sheet1!A1:H1',
+        range: 'A1:H1',
         valueInputOption: 'USER_ENTERED',
         requestBody: {
           values: [['Submitted At', 'Full Name', 'Email', 'Phone', 'City', 'Based in NYC', 'Platforms', 'Status']],
@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     // Append application row
     await sheets.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'Sheet1!A:H',
+      range: 'A:H',
       valueInputOption: 'USER_ENTERED',
       requestBody: {
         values: [[
@@ -68,7 +68,7 @@ module.exports = async function handler(req, res) {
     });
 
     // Confirmation email to applicant
-    await resend.emails.send({
+    const r1 = await resend.emails.send({
       from: 'Hi. <support@humaninterestapp.com>',
       to: email,
       subject: 'We received your affiliate application — Hi.',
@@ -95,7 +95,7 @@ module.exports = async function handler(req, res) {
     });
 
     // Internal notification
-    await resend.emails.send({
+    const r2 = await resend.emails.send({
       from: 'Hi. Affiliates <support@humaninterestapp.com>',
       to: process.env.NOTIFY_EMAIL,
       subject: `New affiliate application — ${fullName}`,
@@ -115,9 +115,13 @@ module.exports = async function handler(req, res) {
       `,
     });
 
+    if (r1 && r1.error) console.error('resend applicant email error:', r1.error.message);
+    if (r2 && r2.error) console.error('resend notify email error:', r2.error.message);
+
     return res.status(200).json({ success: true });
 
-  } catch (_err) {
+  } catch (err) {
+    console.error('apply error:', err && err.message);
     return res.status(500).json({ error: 'An error occurred. Please try again.' });
   }
 };
