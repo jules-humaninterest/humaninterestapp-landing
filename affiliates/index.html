@@ -311,6 +311,8 @@
     input:focus, select:focus { border-color: rgba(246,167,25,0.5); }
     input::placeholder { color: rgba(255,255,255,0.25); }
     select option { background: #222; }
+    /* iOS Safari zooms into any field smaller than 16px and stays zoomed after the modal closes */
+    @media (max-width: 768px) { input, select, textarea { font-size: 16px; } }
     .section-divider {
       font-size: 13px; font-weight: 600; color: var(--text);
       margin: 28px 0 16px; border-top: 1px solid var(--line); padding-top: 24px;
