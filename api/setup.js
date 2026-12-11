@@ -1,5 +1,5 @@
 // No external dependencies - uses only Node.js built-ins
-const { createCipheriv, randomBytes, createSign } = require('crypto');
+const { createCipheriv, createHmac, timingSafeEqual, randomBytes, createSign } = require('crypto');
 const { Readable } = require('stream');
 const https = require('https');
 
@@ -10,6 +10,12 @@ function encrypt(text) {
   const encrypted = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
   const authTag = cipher.getAuthTag();
   return Buffer.concat([iv, authTag, encrypted]).toString('base64');
+}
+
+function expectedSetupToken(email) {
+  const root = Buffer.from(process.env.ENCRYPTION_KEY, 'hex');
+  const sub = createHmac('sha256', root).update('setup-link-v1').digest();
+  return createHmac('sha256', sub).update(String(email).trim().toLowerCase()).digest('hex');
 }
 
 function base64url(buf) {
@@ -133,10 +139,20 @@ module.exports = async function handler(req, res) {
       req.on('error', reject);
     });
 
-    const { email, bankName, accountNumber, routingSwift, fileBase64, fileName, fileMime } = body;
+    const { token: givenToken, fullName, phone, username, address, holderName,
+            bankName, accountNumber, routingSwift, fileBase64, fileName, fileMime } = body;
+    const email = String(body.email || '').trim().toLowerCase();
 
     if (!email || !bankName || !accountNumber || !routingSwift) {
       return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    // The link in the emailed invitation carries a signed token tied to this email
+    const expected = expectedSetupToken(email);
+    const given = String(givenToken || '');
+    if (given.length !== expected.length ||
+        !timingSafeEqual(Buffer.from(given), Buffer.from(expected))) {
+      return res.status(403).json({ error: 'Invalid or missing setup link' });
     }
     if (!fileBase64 || !fileName || !fileMime) {
       return res.status(400).json({ error: 'Tax file is required' });
@@ -159,10 +175,16 @@ module.exports = async function handler(req, res) {
     const folderId = process.env.DRIVE_FOLDER_ID;
 
     // Upload tax file
-    await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + ext, fileMime, fileBuffer);
+    const storedTaxName = randomBytes(16).toString('hex') + ext;
+    await uploadToDrive(token, folderId, storedTaxName, fileMime, fileBuffer);
 
     // Upload encrypted bank data
-    const encryptedData = encrypt(JSON.stringify({ bankName, accountNumber, routingSwift }));
+    const encryptedData = encrypt(JSON.stringify({
+      email, fullName, phone, username, address, holderName,
+      bankName, accountNumber, routingSwift,
+      taxFile: storedTaxName,
+      submittedAt: new Date().toISOString(),
+    }));
     await uploadToDrive(token, folderId, randomBytes(16).toString('hex') + '.enc', 'application/octet-stream', Buffer.from(encryptedData));
 
     const apiKey = process.env.RESEND_API_KEY;
