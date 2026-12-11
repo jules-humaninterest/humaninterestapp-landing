@@ -22,6 +22,7 @@ async function scheduleSetupEmail(email, fullName) {
   const link = 'https://www.humaninterestapp.com/affiliates?setup=1&e=' +
     encodeURIComponent(email.trim().toLowerCase()) + '&t=' + setupToken(email);
   const html = `
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Set up your payout and tax details to finish your affiliate account.</div>
     <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#000;color:#fff;padding:40px 32px;border-radius:12px;">
       <h1 style="font-size:32px;margin:0 0 8px;color:#F6A719;">Hi.</h1>
       <p style="color:#aaa;margin:0 0 32px;font-size:14px;">Human Interest Group, Inc.</p>
@@ -123,8 +124,9 @@ module.exports = async function handler(req, res) {
     const r1 = await resend.emails.send({
       from: 'Hi. <support@humaninterestapp.com>',
       to: email,
-      subject: 'We received your affiliate application — Hi.',
+      subject: 'We received your affiliate application',
       html: `
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Thank you for applying. Here is what happens next.</div>
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#000;color:#fff;padding:40px 32px;border-radius:12px;">
           <h1 style="font-size:32px;margin:0 0 8px;color:#F6A719;">Hi.</h1>
           <p style="color:#aaa;margin:0 0 32px;font-size:14px;">Human Interest Group, Inc.</p>
