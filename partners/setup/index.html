@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hi. Community Partners: Payout &amp; tax details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000; --text: #fff;
+      --muted: rgba(255,255,255,0.7); --soft: rgba(255,255,255,0.45);
+      --line: rgba(255,255,255,0.08);
+      --yellow: #F6A719;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 16px 56px; }
+    .wrap { width: 100%; max-width: 600px; }
+    .logo { display: block; height: 96px; width: auto; margin: 0 auto 24px; }
+    h1 {
+      font-family: 'Anton', sans-serif; font-size: 36px; color: var(--yellow);
+      text-transform: uppercase; text-align: center; margin-bottom: 10px; line-height: 1.05;
+    }
+    .sub { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 32px; }
+    .card { background: #111; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 36px; }
+    .part { font-size: 13px; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.08em; margin: 28px 0 6px; }
+    .part:first-child { margin-top: 0; }
+    .part-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.55; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+    input, select {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 12px 14px; color: var(--text);
+      font-family: inherit; font-size: 16px; outline: none; width: 100%;
+    }
+    input:focus, select:focus { border-color: rgba(246,167,25,0.5); }
+    input::placeholder { color: rgba(255,255,255,0.25); }
+    select option { background: #222; }
+    .hint { font-size: 12px; color: var(--soft); line-height: 1.5; }
+    .hint a { color: var(--yellow); text-decoration: none; }
+    .hint a:hover { text-decoration: underline; }
+    #upload-zone {
+      border: 2px dashed rgba(255,255,255,0.15); border-radius: 10px;
+      padding: 26px; text-align: center; cursor: pointer;
+    }
+    #upload-label { font-size: 14px; color: rgba(255,255,255,0.4); }
+    .btn-submit {
+      width: 100%; padding: 14px; margin-top: 8px;
+      background: rgba(246,167,25,0.14); border: 1px solid var(--yellow);
+      border-radius: 999px; color: var(--yellow); font-family: inherit;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .btn-submit:hover:not(:disabled) { background: rgba(246,167,25,0.26); }
+    .btn-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+    .error { color: #ff7a9c; font-size: 13px; margin-top: 12px; text-align: center; min-height: 18px; }
+    .center { text-align: center; }
+    .center h2 { font-family: 'Anton', sans-serif; font-size: 32px; color: var(--yellow); text-transform: uppercase; margin-bottom: 12px; }
+    .center p { font-size: 15px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+    .footer { margin-top: 28px; font-size: 12px; color: var(--soft); text-align: center; line-height: 1.6; }
+    .footer a { color: var(--muted); }
+    .hidden { display: none; }
+    @media (max-width: 540px) {
+      .card { padding: 24px 16px; border-radius: 16px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="logo" src="/imagen_logo_hi.png" alt="Hi." />
+
+    <!-- Invalid link -->
+    <div id="invalid" class="card center hidden">
+      <h2>Link not valid</h2>
+      <p>Please use the link from your email. If you need help, write to <a href="mailto:support@humaninterestapp.com" style="color:var(--yellow);">support@humaninterestapp.com</a>.</p>
+    </div>
+
+    <!-- Form -->
+    <div id="form-view" class="hidden">
+      <h1>Community Partners</h1>
+      <p class="sub">Payout and tax details. We use them to pay you, and we store them securely.</p>
+      <form id="partner-form" class="card" novalidate>
+        <p class="part">Your details</p>
+        <div class="form-group"><label for="p-community">Community name *</label><input type="text" id="p-community" autocomplete="organization" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label for="p-legal">Payee legal name *</label><input type="text" id="p-legal" autocomplete="name" required placeholder="Business name or your own name" /></div>
+          <div class="form-group">
+            <label for="p-entity">Entity type *</label>
+            <select id="p-entity" required>
+              <option value="">Select…</option>
+              <option>Individual or sole proprietor</option>
+              <option>LLC</option>
+              <option>Corporation</option>
+              <option>Nonprofit</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label for="p-address">Mailing address *</label><input type="text" id="p-address" autocomplete="street-address" required placeholder="123 Main St, New York, NY 10001" /></div>
+        <div class="form-row">
+          <div class="form-group"><label for="p-email">Your email *</label><input type="email" id="p-email" autocomplete="email" required placeholder="you@example.com" /></div>
+          <div class="form-group"><label for="p-payout-email">Payout and statement email *</label><input type="email" id="p-payout-email" required placeholder="Where we send statements" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="p-phone">Phone used in the Hi app *</label><input type="tel" id="p-phone" autocomplete="tel" required placeholder="+1 212 555 0100" /></div>
+          <div class="form-group"><label for="p-username">Hi app username *</label><input type="text" id="p-username" required placeholder="@username" /></div>
+        </div>
+        <p class="hint" style="margin-top:-8px;margin-bottom:8px;">Use the exact phone number and username you registered in the app. It is how we match your payments to your account.</p>
+
+        <p class="part">Payment information</p>
+        <p class="part-sub">So we can pay you by bank transfer.</p>
+        <div class="form-group"><label for="p-holder">Account holder name *</label><input type="text" id="p-holder" required placeholder="Full name as it appears on your bank account" /></div>
+        <div class="form-group"><label for="p-bank">Bank name *</label><input type="text" id="p-bank" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label for="p-acct">Account number *</label><input type="text" id="p-acct" autocomplete="off" required /></div>
+          <div class="form-group"><label for="p-routing">Routing number (US) / SWIFT (international) *</label><input type="text" id="p-routing" autocomplete="off" required /></div>
+        </div>
+
+        <p class="part">Tax form</p>
+        <div class="form-group">
+          <label for="p-taxtype">Which form are you uploading? *</label>
+          <select id="p-taxtype" required>
+            <option value="">Select…</option>
+            <option value="W-9">W-9 (US person or US entity)</option>
+            <option value="W-8BEN">W-8BEN (non-US individual)</option>
+            <option value="W-8BEN-E">W-8BEN-E (non-US entity)</option>
+          </select>
+          <span class="hint">Need the form? Download it from the IRS:
+            <a href="https://www.irs.gov/forms-pubs/about-form-w-9" target="_blank" rel="noopener">W-9</a> ·
+            <a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben" target="_blank" rel="noopener">W-8BEN</a> ·
+            <a href="https://www.irs.gov/forms-pubs/about-form-w-8-ben-e" target="_blank" rel="noopener">W-8BEN-E</a>
+          </span>
+        </div>
+        <div class="form-group">
+          <label>Upload your signed form *</label>
+          <div id="upload-zone">
+            <span id="upload-label">Choose file (PDF, JPG or PNG, up to 3 MB)</span>
+            <input type="file" id="p-file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Submit details ›</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <p class="footer">Your details are sent over a secure connection and stored privately. Questions? <a href="mailto:support@humaninterestapp.com">support@humaninterestapp.com</a></p>
+    </div>
+
+    <!-- Done -->
+    <div id="done" class="card center hidden">
+      <h2>Thank you!</h2>
+      <p>We've received your payout and tax details.</p>
+      <p>Our team will be in touch with your next steps.</p>
+    </div>
+  </div>
+
+  <script>
+    var key = new URLSearchParams(window.location.search).get('k') || '';
+    function show(id) {
+      ['invalid', 'form-view', 'done'].forEach(function (x) {
+        document.getElementById(x).classList.toggle('hidden', x !== id);
+      });
+    }
+    show(key ? 'form-view' : 'invalid');
+
+    var fileInput = document.getElementById('p-file');
+    document.getElementById('upload-zone').addEventListener('click', function () { fileInput.click(); });
+    fileInput.addEventListener('change', function () {
+      if (fileInput.files && fileInput.files[0]) {
+        document.getElementById('upload-label').textContent = fileInput.files[0].name;
+        document.getElementById('upload-zone').style.borderColor = 'rgba(246,167,25,0.5)';
+      }
+    });
+
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function fail(msg) { document.getElementById('error').textContent = msg; }
+
+    document.getElementById('partner-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      fail('');
+      var required = ['p-community','p-legal','p-entity','p-address','p-email','p-payout-email','p-phone','p-username','p-holder','p-bank','p-acct','p-routing','p-taxtype'];
+      for (var i = 0; i < required.length; i++) {
+        if (!val(required[i])) { fail('Please fill in all fields marked with *.'); document.getElementById(required[i]).focus(); return; }
+      }
+      var file = fileInput.files[0];
+      if (!file) { fail('Please upload your signed tax form.'); return; }
+      var okType = /\.(pdf|jpe?g|png)$/i.test(file.name);
+      if (!okType) { fail('The file must be a PDF, JPG or PNG.'); return; }
+      if (file.size > 3 * 1024 * 1024) { fail('Your file is too large. Please upload a file under 3 MB.'); return; }
+
+      var btn = document.getElementById('btn-submit');
+      btn.disabled = true; btn.textContent = 'Sending…';
+
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var base64 = ev.target.result.split(',')[1];
+        fetch('/api/partner-setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            key: key,
+            communityName: val('p-community'),
+            legalName: val('p-legal'),
+            entityType: val('p-entity'),
+            address: val('p-address'),
+            email: val('p-email'),
+            payoutEmail: val('p-payout-email'),
+            phone: val('p-phone'),
+            username: val('p-username'),
+            holderName: val('p-holder'),
+            bankName: val('p-bank'),
+            accountNumber: val('p-acct'),
+            routingSwift: val('p-routing'),
+            taxType: val('p-taxtype'),
+            fileBase64: base64,
+            fileName: file.name,
+            fileMime: file.type
+          })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.success) { show('done'); window.scrollTo(0, 0); }
+          else if (data.error === 'Invalid or missing setup link') { show('invalid'); }
+          else { fail('Something went wrong. Please check your details and try again.'); btn.disabled = false; btn.textContent = 'Submit details ›'; }
+        })
+        .catch(function () { fail('Something went wrong. Please try again.'); btn.disabled = false; btn.textContent = 'Submit details ›'; });
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
