@@ -188,14 +188,15 @@ module.exports = async function handler(req, res) {
       return res.status(403).json({ error: 'Invalid or missing setup link' });
     }
 
-    const { legalName, communityName, entityType, taxType, address, phone, username,
+    const { legalName, communityName, entityType, taxType, address,
             holderName, bankName, accountNumber, routingSwift,
             fileBase64, fileName, fileMime } = body;
-    const email = String(body.email || '').trim().toLowerCase();
+    // The payout email is the only contact email we collect
     const payoutEmail = String(body.payoutEmail || '').trim().toLowerCase();
+    const email = payoutEmail;
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!legalName || !communityName || !entityType || !taxType || !address || !phone || !username ||
+    if (!legalName || !communityName || !entityType || !taxType || !address ||
         !holderName || !bankName || !accountNumber || !routingSwift ||
         !emailOk.test(email) || !emailOk.test(payoutEmail)) {
       return res.status(400).json({ error: 'Missing required fields' });
@@ -239,9 +240,6 @@ module.exports = async function handler(req, res) {
       'Entity type: ' + entityType,
       'Tax form: ' + taxType,
       'Mailing address: ' + address,
-      'Phone: ' + phone,
-      'Hi app username: ' + username,
-      'Contact email: ' + email,
       'Payout and statement email: ' + payoutEmail,
       'Submitted at: ' + new Date().toISOString(),
     ].join('\n') + '\n';
