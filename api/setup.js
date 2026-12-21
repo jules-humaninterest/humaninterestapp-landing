@@ -3,6 +3,9 @@ const { createCipheriv, createHmac, timingSafeEqual, randomBytes, createSign } =
 const { Readable } = require('stream');
 const https = require('https');
 
+// Drive folder with the Affiliate Kit (shared with "anyone with the link", never linked on the website)
+const AFFILIATE_KIT_URL = 'https://drive.google.com/drive/folders/12PyaU-ZIabpx988_2woY4V-e6NWGQSAl?usp=sharing';
+
 function encrypt(text) {
   const key = Buffer.from(process.env.ENCRYPTION_KEY, 'hex');
   const iv = randomBytes(16);
@@ -259,6 +262,8 @@ module.exports = async function handler(req, res) {
       `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
         <h2>Setup Complete ✓</h2>
         <p>We've securely received your banking and tax information. Your account setup is now complete.</p>
+        <p>Your Affiliate Kit is ready. It has our brand guidelines, the words that work, and copy you can use in your posts.</p>
+        <p style="margin:20px 0;"><a href="${AFFILIATE_KIT_URL}" style="background:#F6A719;color:#000;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:999px;display:inline-block;">Open your Affiliate Kit</a></p>
         <p>Our team will reach out within 2–3 business days with next steps.</p>
         <p style="color:#666;font-size:14px;">— The Human Interest Team</p>
       </div>`
