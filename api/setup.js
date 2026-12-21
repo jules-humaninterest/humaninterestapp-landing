@@ -18,6 +18,15 @@ function expectedSetupToken(email) {
   return createHmac('sha256', sub).update(String(email).trim().toLowerCase()).digest('hex');
 }
 
+// Real file type check: the first bytes (signature) must match the extension.
+// The extension and MIME type come from the browser and can be faked.
+function fileSignatureMatches(buf, ext) {
+  if (ext === '.pdf') return buf.length > 5 && buf.slice(0, 5).toString('latin1') === '%PDF-';
+  if (ext === '.png') return buf.length > 8 && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (ext === '.jpg' || ext === '.jpeg') return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  return false;
+}
+
 function base64url(buf) {
   return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
@@ -207,6 +216,9 @@ module.exports = async function handler(req, res) {
     const fileBuffer = Buffer.from(fileBase64, 'base64');
     if (fileBuffer.length > 10 * 1024 * 1024) {
       return res.status(400).json({ error: 'File too large. Max 10MB.' });
+    }
+    if (!fileSignatureMatches(fileBuffer, ext)) {
+      return res.status(400).json({ error: 'The file content does not match its type. Please upload a real PDF, JPG or PNG.' });
     }
 
     const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
