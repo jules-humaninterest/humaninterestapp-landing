@@ -21,12 +21,12 @@
     }
     body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 40px 16px 56px; }
     .wrap { width: 100%; max-width: 600px; }
-    .logo { display: block; height: 96px; width: auto; margin: 0 auto 24px; }
+    .logo { display: block; height: 150px; width: auto; margin: 0 0 20px; }
     h1 {
       font-family: 'Anton', sans-serif; font-size: 36px; color: var(--yellow);
-      text-transform: uppercase; text-align: center; margin-bottom: 10px; line-height: 1.05;
+      text-transform: uppercase; text-align: left; margin-bottom: 10px; line-height: 1.05;
     }
-    .sub { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 32px; }
+    .sub { font-size: 14px; color: var(--muted); text-align: left; line-height: 1.6; margin-bottom: 32px; }
     .card { background: #111; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 36px; }
     .part { font-size: 13px; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.08em; margin: 28px 0 6px; }
     .part:first-child { margin-top: 0; }
@@ -104,15 +104,9 @@
           </div>
         </div>
         <div class="form-group"><label for="p-address">Mailing address *</label><input type="text" id="p-address" autocomplete="street-address" required placeholder="123 Main St, New York, NY 10001" /></div>
-        <div class="form-row">
-          <div class="form-group"><label for="p-email">Your email *</label><input type="email" id="p-email" autocomplete="email" required placeholder="you@example.com" /></div>
-          <div class="form-group"><label for="p-payout-email">Payout and statement email *</label><input type="email" id="p-payout-email" required placeholder="Where we send statements" /></div>
+        <div class="form-group-wrap">
+          <div class="form-group"><label for="p-payout-email">Email for payouts and statements *</label><input type="email" id="p-payout-email" required placeholder="Where we send statements" /></div>
         </div>
-        <div class="form-row">
-          <div class="form-group"><label for="p-phone">Phone used in the Hi app *</label><input type="tel" id="p-phone" autocomplete="tel" required placeholder="+1 212 555 0100" /></div>
-          <div class="form-group"><label for="p-username">Hi app username *</label><input type="text" id="p-username" required placeholder="@username" /></div>
-        </div>
-        <p class="hint" style="margin-top:-8px;margin-bottom:8px;">Use the exact phone number and username you registered in the app. It is how we match your payments to your account.</p>
 
         <p class="part">Payment information</p>
         <p class="part-sub">So we can pay you by bank transfer.</p>
@@ -184,7 +178,7 @@
     document.getElementById('partner-form').addEventListener('submit', function (e) {
       e.preventDefault();
       fail('');
-      var required = ['p-community','p-legal','p-entity','p-address','p-email','p-payout-email','p-phone','p-username','p-holder','p-bank','p-acct','p-routing','p-taxtype'];
+      var required = ['p-community','p-legal','p-entity','p-address','p-payout-email','p-holder','p-bank','p-acct','p-routing','p-taxtype'];
       for (var i = 0; i < required.length; i++) {
         if (!val(required[i])) { fail('Please fill in all fields marked with *.'); document.getElementById(required[i]).focus(); return; }
       }
@@ -209,10 +203,7 @@
             legalName: val('p-legal'),
             entityType: val('p-entity'),
             address: val('p-address'),
-            email: val('p-email'),
             payoutEmail: val('p-payout-email'),
-            phone: val('p-phone'),
-            username: val('p-username'),
             holderName: val('p-holder'),
             bankName: val('p-bank'),
             accountNumber: val('p-acct'),
