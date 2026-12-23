@@ -1,0 +1,123 @@
+COMMUNITY PARTNER AGREEMENT
+Human Interest Group, Inc. · Last Updated: December 23, 2026
+
+This Community Partner Agreement (this "Agreement") is a binding agreement between Human Interest Group, Inc., a Delaware corporation ("HI" or the "Company"), and the individual or entity that submits an application to the HI Community Partner Program (the "Community Partner Program") and accepts this Agreement ("Partner"), the leader of the real-world community identified in Partner's application (the "Community"). HI operates the Human Interest platform (the "Platform"); Partner leads a real-world community; and the parties want to activate and grow it on the Platform together, on the terms below.
+
+By checking the acceptance box, typing your name, or otherwise submitting an application to the Community Partner Program, Partner agrees to be bound by this Agreement. If Partner does not agree, Partner must not apply to or participate in the Community Partner Program.
+
+1. APPOINTMENT; RELATIONSHIP
+1.1 Upon HI's approval of Partner's application, Partner is appointed a Community Partner of the Platform under the Community Partner Program. HI may approve or decline any application at its discretion. Partner is an independent contractor — not an employee, agent, partner, or joint venturer of HI — and cannot bind HI to anything. No owner, member, manager, officer, employee, or representative of Partner assumes any personal liability under this Agreement; where Partner applies on behalf of an entity, all obligations of Partner are solely obligations of the entity identified in Partner's application.
+
+1.2 This relationship is non-exclusive. Partner keeps and controls every community, platform, group, account, and audience Partner already has, everywhere, and may continue to grow them freely.
+
+
+2. WHAT HI DOES
+2.1 HI will build, operate, and support the Channel and Partner's presence within it: setup, onboarding, content assistance, attribution tooling, and a dedicated point of contact.
+
+2.2 HI will coordinate Partner's public launch within a citywide launch week alongside other Community Partners and an active seeded member base, so Partner never announces into an empty platform.
+
+2.3 HI will provide Community Partners with platform promotion, including editorial features and cross-channel exposure, at HI's reasonable discretion.
+
+
+3. WHAT PARTNER DOES
+3.1 Community. Partner will invite their Community to join the Platform using Partner's unique link and code (the “Partner Link”).
+
+3.2 Keep the channel alive. Partner will contribute at least one (1) post per week to the Platform channel in which Partner serves as a Community Partner (the “Channel”). Channels are created, owned, and operated by HI and may be served by multiple community partners. Channel names, branding, and organization may be updated at HI's discretion. With Partner's prior written approval, HI's team may repost or prepare drafts from Partner's existing public content to post on HI.
+
+3.3 Coordinated launch. Partner will time Partner's public announcement of the Platform to HI's coordinated citywide launch window, as scheduled by HI, and will not publicly announce before it.
+
+
+4. PLATFORM RULES
+4.1 Partner and Partner's use of the Platform are bound by HI's Terms of Service, Community Guidelines, and published Platform policies (collectively, the “Rules”), each as updated by HI from time to time and available at humaninterestapp.com. Continued use of the Platform after an update constitutes acceptance of the updated Rules.
+
+4.2 HI may remove content, or suspend any account or channel, that HI reasonably determines violates the Rules. HI will tell Partner why and, where practical, give Partner a chance to fix it first.
+
+4.3 This Agreement controls. In the event of any conflict between this Agreement and the Rules, this Agreement will control as between HI and Partner. Updates to the Rules will not materially increase Partner's obligations, restrict Partner's permitted promotional or community-building activities, alter the dispute-resolution provisions of this Agreement, reduce Partner's compensation or other rights under this Agreement, or create grounds for forfeiture of compensation, in each case without Partner's written consent. HI will provide reasonable notice of material changes to the Rules. Changes to the economic terms of this Agreement require Partner's written consent.
+
+4.4 Account Access and Shared Credentials. Partner may share its Platform account credentials with trusted employees, team members, or representatives (“Authorized Users”) to help manage its presence on the Platform. Partner agrees to take reasonable care in managing and protecting its account credentials and is responsible for activities carried out by Authorized Users through access granted by Partner, including changes to account information, content, or payment settings. HI is not responsible for actions or losses resulting from the sharing or misuse of credentials by Partner or its Authorized Users, except where such issues arise from HI's own negligence, breach of this Agreement, or security failures within HI's control. Partner agrees to promptly notify HI of any suspected unauthorized access or misuse of its account. This provision is subject to the indemnification and limitation of liability terms outlined in Sections 11 and 12 of this Agreement.
+
+
+5. COMPENSATION
+5.1 Attributed Members. A paying Platform member who joins any network through the Partner Link is an “Attributed Member” of Partner. Attribution attaches to the member's account and lasts for the life of that member's paid membership across single or multiple networks. If an Attributed Member cancels or pauses and later reactivates a paid membership using the same account or identifying information, attribution and compensation resume with the reactivated membership.
+
+5.2 Launch-year rate. Through the first twelve (12) months following the Platform's public New York launch, HI will pay Partner $5.00 per Attributed Member per month of active paid membership, with HI absorbing all app-store and payment-processing fees. This launch-year rate pays Partner's full 50% share of the $9.99 founding-member subscription as if those fees didn't exist, as a Community Partner benefit. Network subscription pricing is currently $9.99 per month for founding members (locked for life) and $12.99 per month for members joining after the founding window.
+
+5.3 Ongoing rate. Thereafter, HI will pay Partner fifty percent (50%) of Net Subscription Revenue from each Attributed Member's membership. “Net Subscription Revenue” means amounts actually received by HI from an Attributed Member's paid membership, less documented third-party app-store fees, payment-processing fees, refunds, and chargebacks directly attributable to that membership. Net Subscription Revenue will not be reduced by HI overhead, operating expenses, marketing expenses, internal platform charges, or other internal costs. As memberships migrate to web billing, where app-store fees don't apply, Net Subscription Revenue per member increases, and Partner's 50% share increases with it.
+
+5.4 Payment; reporting; review. Payouts are made monthly via bank transfer or such other payment method as HI designates. When automated payment infrastructure is introduced, HI will notify Partner and may require completion of a Stripe Connect or equivalent onboarding. Payment and a monthly statement will be provided within fifteen (15) days after the end of each calendar month, showing the number of Attributed Members, new subscriptions, cancellations, refunds, chargebacks, gross subscription revenue, applicable third-party deductions, and compensation payable to Partner. HI will maintain records reasonably sufficient to verify Partner's compensation; no more than once per calendar year, Partner may request reasonable supporting documentation or an independent review of such records. If an attribution error involving the Partner Link or code is identified, the parties will work in good faith to correct the attribution and any resulting payment. Partner will provide tax documentation as required (Form W-9 for US persons, Form W-8BEN for non-US persons, or equivalent). Partner is responsible for Partner's own taxes; HI will issue required tax forms (e.g., 1099).
+
+5.5 Adjustments; integrity. Amounts refunded or charged back are deducted from amounts owed. Attribution obtained through fraud, self-referral, fake or incentivized-fake accounts, or manipulation of the Partner Link is void, and related amounts are not owed and may be recovered.
+
+5.6 Survival. Upon expiration or termination of this Agreement for any reason, Partner's attribution and right to receive compensation for all then-existing Attributed Members will continue for the life of those members' paid memberships. The foregoing will not apply to any individual membership resulting from fraud or intentional manipulation of the Partner Link under Section 5.5. All compensation accrued before termination remains payable notwithstanding termination.
+
+
+6. CONTENT; NAME & LIKENESS; PARTNER BRAND
+6.1 Partner owns Partner's content and brand. Partner retains all right, title, and interest in Partner's name and the Community's name, trademarks, logos, existing communities, customer and membership relationships, social-media accounts, content, and other preexisting intellectual property. Partner grants HI a non-exclusive, worldwide, royalty-free license to host, display, and distribute content Partner posts to the Platform, for operating and promoting the Platform.
+
+6.2 With Partner's approval in each case, HI may adapt Partner's existing public social content for Partner's channel; any material edits, adaptations, or external promotional use of Partner's content require Partner's prior approval.
+
+6.3 HI may use Partner's name, likeness, and the Community's name to announce and promote the partnership; HI will obtain Partner's prior written approval for external uses of Partner's trademarks, logo, or likeness, including materials that feature Partner prominently. HI will not state or imply that Platform members are members of Partner's Community or organization, or are entitled to access any facility owned, operated, or controlled by Partner. Upon termination, HI will cease new use of Partner's branding and will remove existing public-facing partnership materials within thirty (30) days, except for internal records, legally required archives, and mutually approved historical references.
+
+6.4 Partner represents and warrants that the person accepting this Agreement is at least 18 years old and, if accepting on behalf of an entity, has full authority to bind that entity; that the information provided in Partner's application is accurate and complete; that Partner's content will not infringe any third party's rights or violate any law; and that Partner's participation and Community activities are lawful.
+
+
+7. DATA & REPORTING
+7.1 HI will provide Partner with monthly channel and attribution analytics reasonably necessary to understand community performance. Any personally identifiable member information will be shared with Partner only where the member has expressly consented and where sharing is permitted by applicable law. Partner may export its compensation reports and aggregate channel-performance data during the term and for at least twelve (12) months following termination.
+
+
+8. CONFIDENTIALITY
+8.1 Each party will keep the specific terms of this Agreement (including rates) confidential. Confidentiality does not apply to information that is or becomes public through no breach, was previously known to the receiving party, is independently developed, is properly received from another source without restriction, or is required to be disclosed by law. Each party may share this Agreement with its attorneys, accountants, insurers, lenders, investors, and other professional advisors who are subject to confidentiality obligations. Partner may say publicly that Partner is a Community Partner of HI.
+
+
+9. TERM AND TERMINATION
+9.1 Term. This Agreement takes effect on the date HI notifies Partner that its application has been approved (the "Effective Date"), runs for twelve (12) months from the Effective Date, and renews automatically for successive 12-month terms.
+
+9.2 Termination for convenience. Either party may terminate at any time, for any reason, on thirty (30) days' written notice — no penalty, no drama.
+
+9.3 Termination for cause. Either party may terminate immediately on written notice for the other's material breach that goes uncured for ten (10) days after notice; HI may terminate immediately for fraud under Section
+
+5.5 or serious violations of the Rules.
+
+9.4 On any termination, the parties will discuss the channel's future in good faith — communities are living things, and HI will treat the Community's home with respect. Sections 5.6, 6.4, 7, 8, 10, 11, and 12 survive termination.
+
+
+10. IN-PERSON EVENTS; FACILITY ACCESS
+10.1 No facility access. Participation in the Platform does not grant any Platform member admission, membership, guest privileges, or other access rights to any facility owned, operated, or controlled by Partner. All physical access is subject to Partner's separate admission requirements, waivers, rules, age restrictions, and applicable fees.
+
+10.2 Event approval. Any HI-branded, HI-sponsored, or jointly promoted event held at a facility owned, operated, or controlled by Partner will require separate written approval addressing the location, capacity, staffing, security, insurance, waivers, instructors, alcohol, and allocation of event-related responsibilities.
+
+10.3 Insurance. For any HI-branded, HI-sponsored, or jointly promoted event, HI will maintain commercially reasonable general liability insurance and, upon request, provide a certificate of insurance naming Partner and the applicable property owner or landlord as additional insureds.
+
+10.4 Event support. HI will provide Partner with a standard participant waiver template for real-world events, and Partner may require attendees to accept it. Community Partners are encouraged to maintain any event or club insurance they already carry.
+
+
+11. INDEMNIFICATION
+11.1 By Partner. Partner will indemnify HI against third-party claims to the extent arising from Partner's content, Partner's material breach of this Agreement, or Partner's negligence or willful misconduct.
+
+11.2 By HI. HI will indemnify Partner and its affiliates, owners, officers, employees, landlords, and agents against third-party claims to the extent arising from the Platform, HI-provided or HI-modified content, HI's material breach of this Agreement, HI's violation of applicable law, a privacy or data-security incident within HI's control, infringement by the Platform (excluding Partner content), or HI's negligence or willful misconduct.
+
+11.3 Member conduct. Neither party will be responsible for a third party's conduct — including interactions, meetings, or relationships between Platform members, wherever they occur — except to the extent the claim was caused or contributed to by that party's breach, negligence, willful misconduct, representations, screening, moderation, or failure to perform an expressly assumed responsibility. Member conduct is governed by HI's Terms of Service, which include assumption-of-risk, release, and safety provisions applicable to all members.
+
+11.4 Procedure. The indemnified party will provide prompt written notice of any claim, reasonable cooperation, and control of the defense to the indemnifying party; no settlement imposing obligations on the indemnified party may be made without its consent, not unreasonably withheld.
+
+
+12. LIMITATION OF LIABILITY
+12.1 Except for fraud or willful misconduct, neither party is liable for indirect, incidental, or consequential damages, and each party's total liability under this Agreement, including Partner's indemnification obligations, is capped at the amounts paid or payable to Partner in the twelve (12) months before the claim arose. Partner's indemnification exposure remains subject to this cap except in cases of Partner's fraud or willful misconduct.
+
+
+13. GENERAL
+13.1 Equity separate. Any equity arrangements are documented separately; this Agreement neither grants nor promises equity, and no equity commitment changes the terms here.
+
+13.2 This Agreement is the entire agreement about its subject matter and supersedes prior discussions of it. Amendments must be in writing and agreed to by both parties, which may include Partner's electronic acceptance of an updated version of this Agreement (Section 4 governs Rule updates). Partner may not assign this Agreement without HI's consent; HI may assign to a successor of its business.
+
+13.3 If any provision is unenforceable, it is limited to the minimum extent necessary and the rest remains in effect. Notices and other communications under this Agreement, including any "written" notice, approval, or consent, may be given by email: to Partner at the email address provided in Partner's application or account, and to HI at ross@humaninterestapp.com.
+
+13.4 This Agreement is governed by the laws of the State of New York, without regard to conflicts of law. Any disputes will be resolved in the state or federal courts located in New York County, New York — after the parties first attempt in good faith to resolve the matter by direct conversation.
+
+
+14. ELECTRONIC ACCEPTANCE
+14.1 This Agreement is accepted electronically and does not require a handwritten signature. Partner's acceptance through the Community Partner Program application (including by checking the acceptance box or clicking "I Agree") constitutes Partner's electronic signature and agreement to this Agreement, with the same legal effect as a handwritten signature, under the U.S. Electronic Signatures in Global and National Commerce Act (E-SIGN Act), the New York Electronic Signatures and Records Act, and other applicable law. Partner consents to conduct this transaction and receive communications related to it electronically.
+
+14.2 HI will keep an electronic record of Partner's acceptance, including the date and time of acceptance, the version of this Agreement accepted, and the account or application information associated with it, and such record will serve as evidence of Partner's agreement. Partner may download or print a copy of this Agreement at any time from the Community Partner Program page or by requesting one from HI.
+
+HUMAN INTEREST GROUP, INC. · www.humaninterestapp.com · ross@humaninterestapp.com
