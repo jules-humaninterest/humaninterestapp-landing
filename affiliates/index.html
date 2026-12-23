@@ -196,7 +196,7 @@
 
     /* ── RESOURCES CARDS ── */
     .resource-cards {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
     }
     .resource-card {
       background: rgba(255,255,255,0.04);
@@ -392,6 +392,47 @@
     }
     .footer-links a:hover { color: var(--text); border-bottom-color: rgba(255,255,255,0.4); }
   </style>
+  <!-- Analytics: Microsoft Clarity + Google Analytics 4. Replace the two IDs below. -->
+  <script>
+    var HI_CLARITY_ID = 'zxal80tm07';   // e.g. 'abc123xyz9'
+    var HI_GA_ID      = 'G-LMJYB1FYM8';       // e.g. 'G-XXXXXXXXXX'
+    // The emailed setup link carries the person's email + token in the URL.
+    // Move them out of the address bar BEFORE analytics loads, so neither
+    // Google Analytics nor Clarity ever sees them.
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        if (p.get('setup') === '1') {
+          var d = { e: p.get('e') || '', t: p.get('t') || '' };
+          if (d.e || d.t) sessionStorage.setItem('hiSetup', JSON.stringify(d));
+          history.replaceState(null, '', location.pathname + '?setup=1');
+        }
+      } catch (e) {}
+    })();
+    window.hiTrack = function (name) {
+      try { if (window.clarity) clarity('event', name); } catch (e) {}
+      try { if (window.gtag) gtag('event', name); } catch (e) {}
+    };
+  </script>
+  <script>
+    (function (c, l, a, r, i, t, y) {
+      if (!i || i.indexOf('PASTE_') === 0) return;
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', HI_CLARITY_ID);
+  </script>
+  <script>
+    if (HI_GA_ID.indexOf('PASTE_') !== 0) {
+      var gs = document.createElement('script'); gs.async = true;
+      gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + HI_GA_ID;
+      document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', HI_GA_ID);
+    }
+  </script>
 </head>
 <body>
 
@@ -491,7 +532,7 @@
         </div>
         <div class="what-card">
           <h4>Creative resources</h4>
-          <p>Brand kit and ready-to-use assets.</p>
+          <p>Brand kit, creator brief and ready-to-use assets.</p>
         </div>
         <div class="what-card" style="border-color:rgba(246,167,25,0.3); background:rgba(246,167,25,0.06);">
           <h4 style="color:var(--yellow);">Free first month for your audience</h4>
@@ -529,6 +570,16 @@
           <p>Logos, colors, typography and brand guidelines.</p>
           <!-- Set BRAND_KIT_URL to your file URL, or remove the <a> if not ready -->
           <a href="#" id="link-brand-kit">Download brand kit ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Creator Brief</h4>
+          <p>Content ideas, hooks and messaging examples.</p>
+          <a href="#" id="link-creator-brief">View creator brief ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Media Assets</h4>
+          <p>App screenshots, images and stories.</p>
+          <a href="/press" id="link-media-assets">Explore media assets ›</a>
         </div>
         <div class="resource-card">
           <h4>Manifesto</h4>
@@ -598,7 +649,7 @@
             <span>Can I create my own content?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-answer">Yes. Share <span style="color:var(--yellow);">Hi</span> in your own voice. Our brand kit is there to help.</div>
+          <div class="faq-answer">Yes. Share <span style="color:var(--yellow);">Hi</span> in your own voice. Our brand kit and creator brief are there to help.</div>
         </div>
 
         <div class="faq-item">
@@ -614,7 +665,7 @@
             <span>Where can I get promotional materials?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
-          <div class="faq-answer">In the resources section on this page: brand kit and our manifesto.</div>
+          <div class="faq-answer">In the resources section on this page: brand kit, creator brief, media assets and our manifesto.</div>
         </div>
 
         <div class="faq-item">
@@ -674,7 +725,7 @@
 
   <!-- ── MODAL ── -->
   <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
+    <div class="modal" data-clarity-mask="true">
       <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
 
       <!-- STEP 1: Application form -->
@@ -824,27 +875,24 @@
   </div><!-- /.modal-overlay -->
 
   <script>
-    // ── Resource link config — set URLs here, leave '' to hide ──
+    // ── Resource link config — set URLs here, leave '#' to hide ──
     var RESOURCE_LINKS = {
-      // Paste the full Google Drive link of the "Affiliate Resources" folder between the quotes
-      'link-brand-kit':     'https://drive.google.com/drive/folders/1KVNbeGbnnxdMtO2LC2G-lUbuFyqSrCSa?usp=sharing',
+      'link-brand-kit':     '',   // e.g. '../brand-kit.zip'
+      'link-creator-brief': '',   // e.g. '../creator-brief.pdf'
+      'link-media-assets':  '/press',
       'link-manifesto':     '/#about'
     };
     Object.keys(RESOURCE_LINKS).forEach(function(id) {
       var el = document.getElementById(id);
       if (!el) return;
       var url = RESOURCE_LINKS[id];
-      // Hide the button if the link is empty or still a placeholder
-      if (!url || url === '#' || (url.charAt(0) !== '/' && url.indexOf('http') !== 0)) { el.style.display = 'none'; }
-      else {
-        el.href = url;
-        if (url.indexOf('http') === 0) { el.target = '_blank'; el.rel = 'noopener'; }
-      }
+      if (!url || url === '#') { el.style.display = 'none'; }
+      else { el.href = url; }
     });
 
     // ── Modal open / close ──
     function openModal(e) {
-      if (e) e.preventDefault();
+      if (e) { e.preventDefault(); hiTrack('apply_click'); }
       document.getElementById('modal-overlay').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -876,6 +924,10 @@
       });
       submitBtn.disabled = !(checkbox.checked && allFilled && hasSocial);
     }
+    var formStarted = false;
+    form.addEventListener('input', function() {
+      if (!formStarted) { formStarted = true; hiTrack('form_start'); }
+    });
     form.addEventListener('input', checkForm);
     form.addEventListener('change', checkForm);
 
@@ -926,14 +978,17 @@
         if (data.success) {
           document.getElementById('setup-name').value  = applicantName;
           document.getElementById('setup-email').value = applicantEmail;
+          hiTrack('application_sent');
           showStep('step-confirm');
         } else {
+          hiTrack('application_error');
           alert('Something went wrong. Please try again.');
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit application ›';
         }
       })
       .catch(function() {
+        hiTrack('application_error');
         alert('Something went wrong. Please try again.');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit application ›';
@@ -977,6 +1032,7 @@
         .then(function(r) { return r.json(); })
         .then(function(data) {
           if (data.success) {
+            hiTrack('setup_done');
             showStep('step-done');
           } else {
             alert('Something went wrong. Please try again.');
@@ -1011,13 +1067,16 @@
     (function() {
       var params = new URLSearchParams(window.location.search);
       if (params.get('setup') !== '1') return;
-      var e = params.get('e') || '';
-      setupToken = params.get('t') || '';
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('hiSetup') || '{}'); } catch (err) {}
+      var e = saved.e || '';
+      setupToken = saved.t || '';
       var emailInput = document.getElementById('setup-email');
       emailInput.value = e;
       emailInput.readOnly = true;
       openModal();
       showStep('step-setup');
+      hiTrack('setup_opened');
     })();
 
     // ── Tax file upload UI ──
