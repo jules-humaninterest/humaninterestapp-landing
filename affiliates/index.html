@@ -1074,6 +1074,16 @@
       hiTrack('setup_opened');
     })();
 
+    // ── Direct link to the form: /affiliates/form  (or /affiliates?apply=1, or /affiliates#apply) ──
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('setup') === '1') return;
+      if (params.get('apply') === '1' || window.location.hash === '#apply') {
+        openModal();
+        hiTrack('apply_click');
+      }
+    })();
+
     // ── Tax file upload UI ──
     function showFileName(input) {
       if (input.files && input.files[0]) {
