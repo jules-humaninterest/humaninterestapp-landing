@@ -111,10 +111,17 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Append application row
-    await sheets.spreadsheets.values.append({
+    // Write the application into the next free row of columns A:O.
+    // (values.append guesses where the "table" ends and can land in the wrong
+    // columns when the sheet has blank rows, so we pick the row ourselves.)
+    const colA = await sheets.spreadsheets.values.get({
       spreadsheetId: sheetId,
-      range: 'A:O',
+      range: 'A:A',
+    });
+    const nextRow = Math.max((colA.data.values || []).length, 1) + 1;
+    await sheets.spreadsheets.values.update({
+      spreadsheetId: sheetId,
+      range: 'A' + nextRow + ':O' + nextRow,
       valueInputOption: 'RAW',
       requestBody: {
         values: [[
