@@ -452,6 +452,13 @@
     .btn-next, .btn-submit { white-space: nowrap; background: rgba(246,167,25,0.14); border: 1px solid var(--yellow); border-radius: 999px; color: var(--yellow); font-family: inherit; font-size: 15px; font-weight: 600; padding: 12px 28px; cursor: pointer; transition: background .15s; }
     .btn-next:hover:not(:disabled), .btn-submit:hover:not(:disabled) { background: rgba(246,167,25,0.26); }
     .btn-next:disabled, .btn-submit:disabled { opacity: .35; cursor: not-allowed; }
+    .invalid, input.invalid, select.invalid, textarea.invalid { border-color: #ff6b6b !important; }
+    .form-group.invalid > label, .checkbox-row.invalid label { color: #ff8a8a; }
+    .agreement-box.invalid { border-color: #ff6b6b !important; }
+    .field-error { color: #ff8a8a; font-size: 12.5px; margin-top: 2px; line-height: 1.4; }
+    .checkbox-row { flex-wrap: wrap; }
+    .checkbox-row label { flex: 1 1 0; min-width: 0; }
+    .checkbox-row .field-error { flex-basis: 100%; margin-left: 30px; }
     .error-msg { display: none; color: #ff8a8a; font-size: 13px; margin-top: 14px; }
     .confirm-screen { display: none; text-align: center; flex-direction: column; align-items: center; gap: 20px; }
     .confirm-screen.active { display: flex; }
@@ -575,7 +582,7 @@
           <div class="agreement-links"><a href="/partners/community-partner-agreement.pdf" target="_blank" rel="noopener">Download PDF ›</a></div>
         </div>
 
-        <div class="checkbox-row"><input type="checkbox" id="agreeTerms"><label for="agreeTerms">I have read the Community Partner Agreement and the offer above, and I agree to its terms on behalf of <b id="legal-echo">[legal name]</b>. I understand it takes effect when Hi approves my application and countersigns. <span style="color:var(--yellow)">*</span></label></div>
+        <div class="checkbox-row"><input type="checkbox" id="agreeTerms"><label for="agreeTerms">I have read the Community Partner Agreement and the offer above, and I agree to its terms on behalf of <b id="legal-echo">[legal name]</b>. I understand it takes effect when Hi approves my application. <span style="color:var(--yellow)">*</span></label></div>
         <div class="checkbox-row"><input type="checkbox" id="agreeAuthority"><label for="agreeAuthority">I am 18 or older and authorized to sign for <b id="legal-echo2">[legal name]</b>. <span style="color:var(--yellow)">*</span></label></div>
         <div class="form-row"><div class="form-group"><label>Typed full name as signature <span class="req">*</span></label><input type="text" id="typedName" placeholder="Your full name" data-req="1" /></div><div class="form-group"><label>Date</label><input type="text" id="signDate" readonly /></div></div>
         <div class="hp" aria-hidden="true"><label>Company URL</label><input type="text" id="company_url" tabindex="-1" autocomplete="off"></div>
@@ -584,8 +591,8 @@
           <div class="error-msg" id="error-msg"></div>
           <div class="nav-btns">
             <button type="button" class="btn-back" id="btn-back" style="visibility:hidden">‹ Back</button>
-            <button type="button" class="btn-next" id="btn-next" disabled>Next ›</button>
-            <button type="button" class="btn-submit" id="btn-submit" style="display:none" disabled>Submit application</button>
+            <button type="button" class="btn-next" id="btn-next">Next ›</button>
+            <button type="button" class="btn-submit" id="btn-submit" style="display:none">Submit application</button>
           </div>
         </form>
       </div>
@@ -637,28 +644,71 @@
 
     function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
 
-    function stepValid(n) {
+    // Returns a list of {el, msg}; empty list = step is valid.
+    function stepErrors(n) {
+      var errs = [];
       var step = document.querySelector('.step[data-step="' + n + '"]');
-      if (n === 1) { var g = document.querySelector('input[name=gate]:checked'); return !!g && g.value === 'yes'; }
-      var ok = true;
-      step.querySelectorAll('[data-req]').forEach(function (el) {
-        if (el.type === 'file') { if (!el.files.length) ok = false; }
-        else if (!el.value.trim()) ok = false;
-      });
-      if (n === 2 && !EMAIL_RE.test(val('email'))) ok = false;
-      if (n === 5 && !document.querySelectorAll('input[name=platform]:checked').length) ok = false;
-      if (n === 6) {
-        if (!EMAIL_RE.test(val('loginEmail'))) ok = false;
-        if (!$('agreeTerms').checked || !$('agreeAuthority').checked || !agreementReady) ok = false;
-        var tn = val('typedName'); if (tn.length < 3 || tn.indexOf(' ') < 1) ok = false;
+      if (n === 1) {
+        var g = document.querySelector('input[name=gate]:checked');
+        var gEl = document.querySelector('input[name=gate]').parentNode.parentNode;
+        if (!g) errs.push({ el: gEl, msg: 'Please choose Yes or No.' });
+        else if (g.value !== 'yes') errs.push({ el: gEl, msg: 'This application is for communities that run recurring in-person events in NYC.' });
+        return errs;
       }
-      return ok;
+      step.querySelectorAll('[data-req]').forEach(function (el) {
+        if (el.type === 'file') { if (!el.files.length) errs.push({ el: el, msg: 'Please upload your logo (PNG or JPG).' }); }
+        else if (!el.value.trim()) errs.push({ el: el, msg: el.tagName === 'SELECT' ? 'Please choose one.' : 'This field is required.' });
+      });
+      if (n === 2 && val('email') && !EMAIL_RE.test(val('email'))) errs.push({ el: $('email'), msg: 'Enter a valid email, like you@example.com.' });
+      if (n === 5 && !document.querySelectorAll('input[name=platform]:checked').length) errs.push({ el: $('platforms'), msg: 'Choose at least one platform.' });
+      if (n === 6) {
+        if (val('loginEmail') && !EMAIL_RE.test(val('loginEmail'))) errs.push({ el: $('loginEmail'), msg: 'Enter a valid email, like you@example.com.' });
+        if (!$('agreeTerms').checked) errs.push({ el: $('agreeTerms').parentNode, msg: 'Please check this box to continue.' });
+        if (!$('agreeAuthority').checked) errs.push({ el: $('agreeAuthority').parentNode, msg: 'Please check this box to continue.' });
+        var tn = val('typedName');
+        if (tn && (tn.length < 3 || tn.indexOf(' ') < 1)) errs.push({ el: $('typedName'), msg: 'Type your first and last name.' });
+        if (!agreementReady) errs.push({ el: $('agreement-box'), msg: 'The agreement has not loaded. Please reload the page.' });
+      }
+      return errs;
+    }
+    function stepValid(n) { return stepErrors(n).length === 0; }
+
+    function clearErrors(root) {
+      (root || document).querySelectorAll('.field-error').forEach(function (e) { e.remove(); });
+      (root || document).querySelectorAll('.invalid').forEach(function (e) { e.classList.remove('invalid'); });
+    }
+    function clearErrorFor(el) {
+      var box = el.closest('.form-group, .checkbox-row, .choices, .checks');
+      if (!box) return;
+      box.querySelectorAll('.field-error').forEach(function (e) { e.remove(); });
+      box.querySelectorAll('.invalid').forEach(function (e) { e.classList.remove('invalid'); });
+      box.classList.remove('invalid');
+      if (!document.querySelector('.field-error')) $('error-msg').style.display = 'none';
+    }
+    // Marks every problem in red, scrolls to the first one. Returns true if the step is valid.
+    function showErrors(n) {
+      var step = document.querySelector('.step[data-step="' + n + '"]');
+      clearErrors(step);
+      var errs = stepErrors(n);
+      if (!errs.length) { $('error-msg').style.display = 'none'; return true; }
+      errs.forEach(function (x) {
+        var holder = x.el.closest('.form-group, .checkbox-row') || x.el;
+        x.el.classList.add('invalid');
+        if (holder !== x.el) holder.classList.add('invalid');
+        var m = document.createElement('div'); m.className = 'field-error'; m.textContent = x.msg;
+        holder.appendChild(m);
+      });
+      var e = $('error-msg');
+      e.textContent = errs.length === 1 ? 'Please fix the field marked in red.' : 'Please fix the ' + errs.length + ' fields marked in red.';
+      e.style.display = 'block';
+      var first = errs[0].el;
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (first.focus && /INPUT|SELECT|TEXTAREA/.test(first.tagName)) { try { first.focus({ preventScroll: true }); } catch (x) {} }
+      hiTrack('partner_form_validation_error');
+      return false;
     }
 
     function refresh() {
-      var ok = stepValid(current);
-      $('btn-next').disabled = !ok;
-      $('btn-submit').disabled = !ok;
       var g = document.querySelector('input[name=gate]:checked');
       $('gate-no').style.display = (g && g.value === 'no') ? 'block' : 'none';
       var legal = val('legalName') || '[legal name]';
@@ -677,19 +727,19 @@
       refresh(); window.scrollTo(0, 0);
     }
 
-    $('btn-next').onclick = function () { if (current < TOTAL && stepValid(current)) show(current + 1); };
+    $('btn-next').onclick = function () { if (current < TOTAL && showErrors(current)) show(current + 1); };
     $('btn-back').onclick = function () { if (current > 1) show(current - 1); };
-    $('apply-form').addEventListener('input', function () {
+    $('apply-form').addEventListener('input', function (ev) {
       if (!started) { started = true; hiTrack('partner_form_start'); }
-      refresh();
+      clearErrorFor(ev.target); refresh();
     });
-    $('apply-form').addEventListener('change', refresh);
+    $('apply-form').addEventListener('change', function (ev) { clearErrorFor(ev.target); refresh(); });
     $('logo').addEventListener('change', function () {
       var f = this.files[0];
       if (f && (f.size > 3 * 1024 * 1024 || !/\.(png|jpe?g)$/i.test(f.name))) {
         alert('Please upload a PNG or JPG under 3 MB.'); this.value = '';
       }
-      refresh();
+      clearErrorFor(this); refresh();
     });
 
     function fail(msg) {
@@ -699,7 +749,7 @@
     }
 
     $('btn-submit').onclick = function () {
-      if (!stepValid(6)) return;
+      if (!showErrors(6)) return;
       var btn = $('btn-submit'); btn.disabled = true; btn.textContent = 'Sending…';
       var file = $('logo').files[0];
       var reader = new FileReader();
