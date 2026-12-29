@@ -226,11 +226,13 @@
     .faq-answer.open { display: block; }
 
 
+    .hi-brand { text-transform: none; }
+
     /* ── WHAT HI IS (image left, text right) ── */
-    .whatis-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
-    .whatis-img { width: 100%; max-width: 480px; height: auto; display: block; border-radius: 16px; }
+    .whatis-grid { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+    .whatis-img { width: 100%; max-width: 340px; height: auto; display: block; border-radius: 16px; }
     .whatis-text { display: flex; flex-direction: column; gap: 24px; }
-    @media (max-width: 900px) { .whatis-grid { grid-template-columns: 1fr; gap: 32px; } }
+    @media (max-width: 900px) { .whatis-grid { grid-template-columns: 1fr; gap: 32px; } .whatis-img { max-width: 300px; } }
 
     /* ── WHAT WE ASK (cards left, image right) ── */
     .ask-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
@@ -455,7 +457,7 @@
   <section class="hero-section">
     <div class="hero-inner">
       <div class="hero-left">
-        <p class="hi-label"><span style="color:var(--yellow);">Hi</span> Community Partners</p>
+        <p class="hi-label"><span class="hi-brand">Hi</span> Community Partners</p>
         <h1 class="hero-title">Bring your<br>community to Hi.</h1>
         <p class="hi-body">Bring your community to <span style="color:var(--yellow);">Hi</span> and earn on every member you bring.</p>
         <p class="hi-body" style="color:var(--text); font-size:14px; border-left:2px solid var(--yellow); padding-left:14px; margin-top:-8px;">For leaders of New York communities with recurring in-person events.</p>
