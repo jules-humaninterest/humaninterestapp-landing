@@ -1078,7 +1078,9 @@
     (function() {
       var params = new URLSearchParams(window.location.search);
       if (params.get('setup') === '1') return;
-      if (params.get('apply') === '1' || window.location.hash === '#apply') {
+      // A Vercel rewrite keeps the browser URL as /affiliates/form, so also check the path.
+      var path = window.location.pathname.replace(/\/+$/, '');
+      if (params.get('apply') === '1' || window.location.hash === '#apply' || path === '/affiliates/form') {
         openModal();
         hiTrack('apply_click');
       }
