@@ -112,6 +112,7 @@
     }
     .hero-left { display: flex; flex-direction: column; gap: 20px; }
     .hero-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
+    .hero-community { width: 100%; height: auto; display: block; border-radius: 16px; }
     .hero-phones { width: 100%; height: auto; display: block; }
     @media (max-width: 1000px) { .hero-title { font-size: 64px; } }
     @media (max-width: 768px) {
@@ -227,6 +228,12 @@
 
 
     .hi-brand { text-transform: none; }
+
+    /* ── HOW YOU EARN (text left, phones right) ── */
+    .earn-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+    .earn-text { display: flex; flex-direction: column; gap: 24px; }
+    .earn-img { width: 100%; height: auto; display: block; }
+    @media (max-width: 900px) { .earn-grid { grid-template-columns: 1fr; gap: 32px; } }
 
     /* ── WHAT HI IS (image left, text right) ── */
     .whatis-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
@@ -466,7 +473,7 @@
         <p class="aff-note">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
       </div>
       <div>
-        <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1262" height="819" />
+        <img src="/partners/partners-community.jpg" alt="Friends gathered around a coffee table with books and wine: bring your people, find more of them" class="hero-community" width="1600" height="900" />
       </div>
     </div>
   </section>
@@ -545,9 +552,16 @@
   <!-- ── HOW YOU EARN ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">How you earn</h2>
-      <p class="stack-p">You earn every month, on every paying member who joins <span style="color:var(--yellow);">Hi</span> through your link, for as long as they stay.</p>
-      <p class="stack-p">You get a statement showing every member and every dollar. The full terms are in the Community Partner Agreement, which you read and accept when you apply.</p>
+      <div class="earn-grid">
+        <div class="earn-text">
+          <h2 class="section-heading">How you earn</h2>
+          <p class="stack-p">You earn every month, on every paying member who joins <span style="color:var(--yellow);">Hi</span> through your link, for as long as they stay.</p>
+          <p class="stack-p">You get a statement showing every member and every dollar. The full terms are in the Community Partner Agreement, which you read and accept when you apply.</p>
+        </div>
+        <div>
+          <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="earn-img" width="1262" height="819" loading="lazy" />
+        </div>
+      </div>
     </div>
   </section>
 
