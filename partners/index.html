@@ -226,6 +226,12 @@
     .faq-answer.open { display: block; }
 
 
+    /* ── WHAT HI IS (image left, text right) ── */
+    .whatis-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+    .whatis-img { width: 100%; max-width: 480px; height: auto; display: block; border-radius: 16px; }
+    .whatis-text { display: flex; flex-direction: column; gap: 24px; }
+    @media (max-width: 900px) { .whatis-grid { grid-template-columns: 1fr; gap: 32px; } }
+
     /* ── WHAT WE ASK (cards left, image right) ── */
     .ask-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
     .ask-left { display: flex; flex-direction: column; gap: 16px; }
@@ -465,8 +471,15 @@
   <!-- ── WHAT HI IS ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">What <span style="color:var(--yellow);">Hi</span> is</h2>
-      <p class="stack-p">A verified platform for real-world connection in New York. People meet through shared interests and the communities they already belong to.</p>
+      <div class="whatis-grid">
+        <div class="whatis-img-wrap">
+          <img src="/partners/partners-what-is-hi.jpg" alt="Two friends sharing earphones: bringing people together over things they love" class="whatis-img" width="900" height="1125" loading="lazy" />
+        </div>
+        <div class="whatis-text">
+          <h2 class="section-heading">What <span style="color:var(--yellow);">Hi</span> is</h2>
+          <p class="stack-p">A verified platform for real-world connection in New York. People meet through shared interests and the communities they already belong to.</p>
+        </div>
+      </div>
     </div>
   </section>
 
