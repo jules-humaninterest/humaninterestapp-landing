@@ -411,6 +411,7 @@
     .apply-card { background: #111; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px; }
     @media (max-width: 540px) { .apply-card { padding: 24px 16px; border-radius: 16px; } }
     .apply-card h1 { font-family: 'Anton', sans-serif; font-size: 36px; color: var(--yellow); text-transform: uppercase; margin-bottom: 8px; line-height: 1.05; }
+    .apply-intro { font-size: 15px; color: var(--text); line-height: 1.65; margin: 0 0 12px; }
     .apply-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
     .progress { height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
     .progress > div { height: 100%; width: 0; background: var(--yellow); transition: width .25s; }
@@ -511,67 +512,36 @@
     <div class="apply-card" data-clarity-mask="true">
       <div id="form-area">
         <h1>Become a <span style="color:var(--yellow);">Hi.</span> Community Partner</h1>
-        <p class="apply-sub">About 8 minutes. Fields marked * are required. The rest is optional.</p>
+        <p class="apply-intro">Communities are the heart of Hi. You curate the experiences. Hi helps more New Yorkers find them, show up and stay connected between events. And you earn on every member you bring. Tell us about your community to take your place as a Community Partner.</p>
+        <p class="apply-sub">About 4 minutes. Fields marked * are required.</p>
         <div class="progress"><div id="bar"></div></div>
-        <div class="step-count" id="step-count">Step 1 of 6</div>
+        <div class="step-count" id="step-count">Step 1 of 3</div>
         <form id="apply-form" novalidate onsubmit="return false">
       <div class="step active" data-step="1">
-        <h2>Quick check</h2>
-        <div class="form-group">
-          <label>Do you run recurring in-person events in New York City? <span class="req">*</span></label>
-          <div class="choice-row">
-            <label class="choice"><input type="radio" name="gate" value="yes"> Yes</label>
-            <label class="choice"><input type="radio" name="gate" value="no"> No</label>
-          </div>
+        <h2>Your community</h2>
+        <div class="form-row"><div class="form-group"><label>Community name <span class="req">*</span></label><input type="text" id="communityName" data-req="1" /></div><div class="form-group"><label>Instagram handle or website <span class="req">*</span></label><input type="text" id="instagram" placeholder="@handle or https://" data-req="1" /></div></div>
+        <div class="form-group"><label>What do you bring people together for? <span class="req">*</span></label><select id="communityType" data-req="1"><option value="">Select one</option><option value="Party or nightlife series">Party or nightlife series</option><option value="Supper club or food">Supper club or food</option><option value="Run club or fitness group">Run club or fitness group</option><option value="Trainer or instructor">Trainer or instructor</option><option value="Studio or gym">Studio or gym</option><option value="Book club or literary">Book club or literary</option><option value="Arts and culture">Arts and culture</option><option value="Wellness or mindfulness">Wellness or mindfulness</option><option value="Sober community">Sober community</option><option value="Professional or networking">Professional or networking</option><option value="Social club">Social club</option><option value="Other">Other</option></select></div>
+        <div class="form-row">
+          <div class="form-group"><label>How often do you meet in New York? <span class="req">*</span></label><select id="frequency" data-req="1"><option value="">Select one</option><option value="Weekly">Weekly</option><option value="Every 2 weeks">Every 2 weeks</option><option value="Monthly">Monthly</option><option value="Every few months">Every few months</option><option value="Not in New York yet">Not in New York yet</option></select></div>
+          <div class="form-group"><label>How many people come to a typical event? <span class="req">*</span></label><select id="attendance" data-req="1"><option value="">Select one</option><option value="Under 20">Under 20</option><option value="20-50">20-50</option><option value="50-150">50-150</option><option value="150-500">150-500</option><option value="500+">500+</option></select></div>
         </div>
-        <div class="gate-no" id="gate-no">This program is for community leaders with recurring events. <a href="/affiliates">The affiliate program may fit you better.</a></div>
+        <div class="gate-no" id="gate-no">This program is for communities that meet in New York. <a href="/affiliates">The affiliate program may fit you better.</a></div>
+        <div class="form-group"><label>Most of your people are <span class="req">*</span></label><select id="ageRange" data-req="1"><option value="">Select one</option><option value="Under 25">Under 25</option><option value="25 to 45">25 to 45</option><option value="Over 45">Over 45</option><option value="Mixed">Mixed</option></select></div>
+        <div class="form-group"><label>What is it like to be at one of your events? <span class="req">*</span></label><textarea id="description" placeholder="2 to 3 lines" data-req="1"></textarea></div>
+        <div class="form-group"><label>Where does your community stay in touch between events, and roughly how many people?</label><input type="text" id="betweenEvents" placeholder="e.g. WhatsApp, 300" /></div>
       </div>
 
       <div class="step" data-step="2">
         <h2>About you</h2>
         <div class="form-row"><div class="form-group"><label>Full name <span class="req">*</span></label><input type="text" id="fullName" placeholder="Your full name" data-req="1" /></div><div class="form-group"><label>Role <span class="req">*</span></label><input type="text" id="role" placeholder="Founder, organizer, instructor" data-req="1" /></div></div>
         <div class="form-row"><div class="form-group"><label>Email <span class="req">*</span></label><input type="email" id="email" placeholder="you@example.com" data-req="1" /></div><div class="form-group"><label>Phone <span class="req">*</span></label><input type="tel" id="phone" placeholder="+1 212 555 0100" data-req="1" /></div></div>
-        <div class="form-group"><label>Your personal Instagram</label><input type="text" id="personalInstagram" placeholder="@handle"  /></div>
-        <div class="form-group"><label>Anyone else who leads the community with you</label><textarea id="coLeaders" placeholder="Names and roles" ></textarea></div>
+        <div class="hint" style="margin:-8px 0 18px;">This email and phone also become your login for the Hi host account.</div>
+        <div class="form-group"><label>Anyone else who leads it with you</label><textarea id="coLeaders" placeholder="Names and roles (optional)"></textarea></div>
       </div>
 
       <div class="step" data-step="3">
-        <h2>Your community</h2>
-        <div class="form-row"><div class="form-group"><label>Community name <span class="req">*</span></label><input type="text" id="communityName" placeholder="" data-req="1" /></div><div class="form-group"><label>Instagram handle <span class="req">*</span></label><input type="text" id="instagram" placeholder="@handle" data-req="1" /></div></div>
-        <div class="form-row"><div class="form-group"><label>Website</label><input type="url" id="website" placeholder="https://"  /></div><div class="form-group"><label>Other socials</label><input type="text" id="otherSocials" placeholder="TikTok, LinkedIn, Substack"  /></div></div>
-        <div class="form-group"><label>What kind of community is it? <span class="req">*</span></label><select id="communityType" data-req="1"><option value="">Select one</option><option value="Party or nightlife series">Party or nightlife series</option><option value="Supper club or food">Supper club or food</option><option value="Run club or fitness group">Run club or fitness group</option><option value="Trainer or instructor">Trainer or instructor</option><option value="Studio or gym">Studio or gym</option><option value="Book club or literary">Book club or literary</option><option value="Arts and culture">Arts and culture</option><option value="Wellness or mindfulness">Wellness or mindfulness</option><option value="Sober community">Sober community</option><option value="Professional or networking">Professional or networking</option><option value="Social club">Social club</option><option value="Other">Other</option></select></div>
-        <div class="form-group"><label>Which channel fits best?</label><select id="channelFit" ><option value="">Select one (optional)</option><option value="Out Tonight">Out Tonight</option><option value="Salon">Salon</option><option value="Mind & Body">Mind & Body</option><option value="Fitness">Fitness</option><option value="Foodies">Foodies</option><option value="Network">Network</option><option value="Sober Scene">Sober Scene</option><option value="Not sure">Not sure</option></select></div>
-        <div class="form-group"><label>Describe it in 2 to 3 sentences <span class="req">*</span></label><textarea id="description" placeholder="What it is and who it is for" data-req="1"></textarea></div>
-        <div class="form-row"><div class="form-group"><label>Year started</label><input type="text" id="yearStarted" placeholder="2022"  /></div><div class="form-group"><label>Neighborhoods where you meet</label><input type="text" id="neighborhoods" placeholder=""  /></div></div>
-      </div>
-
-      <div class="step" data-step="4">
-        <h2>Your events and size</h2>
-        <div class="form-row"><div class="form-group"><label>How often do you meet? <span class="req">*</span></label><select id="frequency" data-req="1"><option value="">Select one</option><option value="Weekly">Weekly</option><option value="Every 2 weeks">Every 2 weeks</option><option value="Monthly">Monthly</option><option value="Every few months">Every few months</option></select></div><div class="form-group"><label>Typical attendance per event <span class="req">*</span></label><select id="attendance" data-req="1"><option value="">Select one</option><option value="Under 20">Under 20</option><option value="20-50">20-50</option><option value="50-150">50-150</option><option value="150-500">150-500</option><option value="500+">500+</option></select></div></div>
-        <div class="form-row"><div class="form-group"><label>Events in the last 3 months <span class="req">*</span></label><input type="number" id="eventsLast3" placeholder="Number" data-req="1" /></div><div class="form-group"><label>Total community size, roughly <span class="req">*</span></label><input type="text" id="communitySize" placeholder="Number" data-req="1" /></div></div>
-        <div class="form-group"><label>Links to 1 or 2 recent events</label><textarea id="eventLinks" placeholder="Partiful, Luma, Eventbrite or an Instagram post" ></textarea></div>
-        <div class="form-row"><div class="form-group"><label>Free or paid?</label><select id="freeOrPaid" ><option value="">Select one</option><option value="Free">Free</option><option value="Ticketed">Ticketed</option><option value="Paid membership">Paid membership</option><option value="Mix">Mix</option></select></div><div class="form-group"><label>Typical ticket price</label><input type="text" id="ticketPrice" placeholder="$"  /></div></div>
-        <div class="form-row"><div class="form-group"><label>Instagram followers</label><input type="text" id="igFollowers" placeholder=""  /></div><div class="form-group"><label>Email list or newsletter size</label><input type="text" id="emailListSize" placeholder=""  /></div></div>
-        <div class="form-group"><label>Core age range <span class="req">*</span></label><select id="ageRange" data-req="1"><option value="">Select one</option><option value="Under 25">Under 25</option><option value="25-35">25-35</option><option value="35-45">35-45</option><option value="45+">45+</option><option value="Mixed">Mixed</option></select></div>
-      </div>
-
-      <div class="step" data-step="5">
-        <h2>How you run it</h2>
-        <div class="form-group"><label>Which platforms do you use? <span class="req">*</span></label><div class="checks" id="platforms"><label><input type="checkbox" name="platform" value="Instagram"> Instagram</label><label><input type="checkbox" name="platform" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" name="platform" value="Discord"> Discord</label><label><input type="checkbox" name="platform" value="Slack"> Slack</label><label><input type="checkbox" name="platform" value="Heylo"> Heylo</label><label><input type="checkbox" name="platform" value="Geneva"> Geneva</label><label><input type="checkbox" name="platform" value="Meetup"> Meetup</label><label><input type="checkbox" name="platform" value="Strava"> Strava</label><label><input type="checkbox" name="platform" value="Partiful"> Partiful</label><label><input type="checkbox" name="platform" value="Luma"> Luma</label><label><input type="checkbox" name="platform" value="Eventbrite"> Eventbrite</label><label><input type="checkbox" name="platform" value="Newsletter or Substack"> Newsletter or Substack</label><label><input type="checkbox" name="platform" value="Patreon"> Patreon</label><label><input type="checkbox" name="platform" value="Own website or app"> Own website or app</label><label><input type="checkbox" name="platform" value="Other"> Other</label></div></div>
-        <div class="form-group"><label>Where does your community talk between events?</label><input type="text" id="betweenEvents" placeholder="Main group chat or platform, and how many members"  /></div>
-        <div class="form-group"><label>How do people join?</label><select id="howJoin" ><option value="">Select one</option><option value="Anyone can come">Anyone can come</option><option value="Sign-up or application">Sign-up or application</option><option value="Paid membership">Paid membership</option></select></div>
-        <div class="form-group"><label>How would you share Hi with your people?</label><input type="text" id="howShare" placeholder="Instagram, newsletter, group chat, at events, in person"  /></div>
-        <div class="form-group"><label>What would you most like from Hi?</label><select id="mostWant" ><option value="">Select one</option><option value="New members">New members</option><option value="Recurring revenue">Recurring revenue</option><option value="Help with events">Help with events</option><option value="A better home between events">A better home between events</option><option value="Other">Other</option></select></div>
-      </div>
-
-      <div class="step" data-step="6">
-        <h2>Profile setup and agreement</h2>
+        <h2>Agreement</h2>
         <div class="form-group"><label>Legal name for the agreement <span class="req">*</span></label><input type="text" id="legalName" placeholder="Your business name, or your own name if you sign as an individual" data-req="1" /></div>
-        <div class="form-row"><div class="form-group"><label>Login email for your host account <span class="req">*</span></label><input type="email" id="loginEmail" placeholder="you@example.com" data-req="1" /></div><div class="form-group"><label>Login phone for your host account <span class="req">*</span></label><input type="tel" id="loginPhone" placeholder="+1 212 555 0100" data-req="1" /></div></div>
-        <div class="form-group"><label>Logo <span class="req">*</span></label><input type="file" id="logo" accept="image/png,image/jpeg" data-req="1" /><div class="hint">PNG or JPG, up to 3 MB.</div></div>
-        <div class="form-group"><label>One-line tagline</label><input type="text" id="tagline" placeholder=""  /></div>
-        <div class="form-group"><label>Short bio (2 to 3 lines)</label><textarea id="bio" placeholder="" ></textarea></div>
-        <div class="form-group"><label>Upcoming event dates already planned</label><textarea id="upcomingDates" placeholder="" ></textarea></div>
 
         <div class="offer" id="offer">
           <strong style="color:var(--yellow);">Your Community Partner offer.</strong> You earn on every paying member who joins Hi through your link: $5 per member per month for our first 12 months in New York, with Hi covering app-store fees, then 50% of net subscription revenue for as long as each member stays. We pay you regularly, with a statement showing every member and every dollar. In return, you share your link with your community, post about once a week in your channel (we help draft), and announce Hi only during our coordinated launch window. It's non-exclusive. You keep your brand, community, content and tools, and either side can end it with 30 days' notice. The terms, including rates, are confidential. Being a Hi. Community Partner is not.
@@ -582,7 +552,7 @@
           <div class="agreement-links"><a href="/partners/community-partner-agreement.pdf" target="_blank" rel="noopener">Download PDF ›</a></div>
         </div>
 
-        <div class="checkbox-row"><input type="checkbox" id="agreeTerms"><label for="agreeTerms">I have read the Community Partner Agreement and the offer above, and I agree to its terms on behalf of <b id="legal-echo">[legal name]</b>. I understand it takes effect when Hi approves my application. <span style="color:var(--yellow)">*</span></label></div>
+        <div class="checkbox-row"><input type="checkbox" id="agreeTerms"><label for="agreeTerms">I have read the Community Partner Agreement and the offer above, and I agree to its terms on behalf of <b id="legal-echo">[legal name]</b>. I understand it takes effect when Hi approves my application and countersigns. <span style="color:var(--yellow)">*</span></label></div>
         <div class="checkbox-row"><input type="checkbox" id="agreeAuthority"><label for="agreeAuthority">I am 18 or older and authorized to sign for <b id="legal-echo2">[legal name]</b>. <span style="color:var(--yellow)">*</span></label></div>
         <div class="form-row"><div class="form-group"><label>Typed full name as signature <span class="req">*</span></label><input type="text" id="typedName" placeholder="Your full name" data-req="1" /></div><div class="form-group"><label>Date</label><input type="text" id="signDate" readonly /></div></div>
         <div class="hp" aria-hidden="true"><label>Company URL</label><input type="text" id="company_url" tabindex="-1" autocomplete="off"></div>
@@ -625,7 +595,7 @@
 
   <script>
     var AGREEMENT_VERSION = 'CPA-v1';   // must match AGREEMENT_VERSION in api/partner-apply.js
-    var TOTAL = 6, current = 1, agreementReady = false, started = false;
+    var TOTAL = 3, current = 1, agreementReady = false, started = false;
     var ref = new URLSearchParams(window.location.search).get('ref') || '';
     var $ = function (id) { return document.getElementById(id); };
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -648,21 +618,12 @@
     function stepErrors(n) {
       var errs = [];
       var step = document.querySelector('.step[data-step="' + n + '"]');
-      if (n === 1) {
-        var g = document.querySelector('input[name=gate]:checked');
-        var gEl = document.querySelector('input[name=gate]').parentNode.parentNode;
-        if (!g) errs.push({ el: gEl, msg: 'Please choose Yes or No.' });
-        else if (g.value !== 'yes') errs.push({ el: gEl, msg: 'This application is for communities that run recurring in-person events in NYC.' });
-        return errs;
-      }
       step.querySelectorAll('[data-req]').forEach(function (el) {
-        if (el.type === 'file') { if (!el.files.length) errs.push({ el: el, msg: 'Please upload your logo (PNG or JPG).' }); }
-        else if (!el.value.trim()) errs.push({ el: el, msg: el.tagName === 'SELECT' ? 'Please choose one.' : 'This field is required.' });
+        if (!el.value.trim()) errs.push({ el: el, msg: el.tagName === 'SELECT' ? 'Please choose one.' : 'This field is required.' });
       });
+      if (n === 1 && val('frequency') === 'Not in New York yet') errs.push({ el: $('frequency'), msg: 'This program is for communities that meet in New York.' });
       if (n === 2 && val('email') && !EMAIL_RE.test(val('email'))) errs.push({ el: $('email'), msg: 'Enter a valid email, like you@example.com.' });
-      if (n === 5 && !document.querySelectorAll('input[name=platform]:checked').length) errs.push({ el: $('platforms'), msg: 'Choose at least one platform.' });
-      if (n === 6) {
-        if (val('loginEmail') && !EMAIL_RE.test(val('loginEmail'))) errs.push({ el: $('loginEmail'), msg: 'Enter a valid email, like you@example.com.' });
+      if (n === 3) {
         if (!$('agreeTerms').checked) errs.push({ el: $('agreeTerms').parentNode, msg: 'Please check this box to continue.' });
         if (!$('agreeAuthority').checked) errs.push({ el: $('agreeAuthority').parentNode, msg: 'Please check this box to continue.' });
         var tn = val('typedName');
@@ -709,8 +670,7 @@
     }
 
     function refresh() {
-      var g = document.querySelector('input[name=gate]:checked');
-      $('gate-no').style.display = (g && g.value === 'no') ? 'block' : 'none';
+      $('gate-no').style.display = (val('frequency') === 'Not in New York yet') ? 'block' : 'none';
       var legal = val('legalName') || '[legal name]';
       $('legal-echo').textContent = legal; $('legal-echo2').textContent = legal;
     }
@@ -734,14 +694,6 @@
       clearErrorFor(ev.target); refresh();
     });
     $('apply-form').addEventListener('change', function (ev) { clearErrorFor(ev.target); refresh(); });
-    $('logo').addEventListener('change', function () {
-      var f = this.files[0];
-      if (f && (f.size > 3 * 1024 * 1024 || !/\.(png|jpe?g)$/i.test(f.name))) {
-        alert('Please upload a PNG or JPG under 3 MB.'); this.value = '';
-      }
-      clearErrorFor(this); refresh();
-    });
-
     function fail(msg) {
       var e = $('error-msg'); e.textContent = msg; e.style.display = 'block';
       $('btn-submit').disabled = false; $('btn-submit').textContent = 'Submit application';
@@ -749,39 +701,26 @@
     }
 
     $('btn-submit').onclick = function () {
-      if (!showErrors(6)) return;
+      if (!showErrors(TOTAL)) return;
       var btn = $('btn-submit'); btn.disabled = true; btn.textContent = 'Sending…';
-      var file = $('logo').files[0];
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var payload = {
-          gate: 'yes', ref: ref, company_url: val('company_url'),
-          fullName: val('fullName'), role: val('role'), email: val('email'), phone: val('phone'),
-          personalInstagram: val('personalInstagram'), coLeaders: val('coLeaders'),
-          communityName: val('communityName'), website: val('website'), instagram: val('instagram'), otherSocials: val('otherSocials'),
-          communityType: val('communityType'), channelFit: val('channelFit'), description: val('description'),
-          yearStarted: val('yearStarted'), neighborhoods: val('neighborhoods'),
-          frequency: val('frequency'), attendance: val('attendance'), eventsLast3: val('eventsLast3'), eventLinks: val('eventLinks'),
-          freeOrPaid: val('freeOrPaid'), ticketPrice: val('ticketPrice'), communitySize: val('communitySize'),
-          igFollowers: val('igFollowers'), emailListSize: val('emailListSize'), ageRange: val('ageRange'),
-          platforms: Array.prototype.map.call(document.querySelectorAll('input[name=platform]:checked'), function (c) { return c.value; }),
-          betweenEvents: val('betweenEvents'), howJoin: val('howJoin'), howShare: val('howShare'), mostWant: val('mostWant'),
-          legalName: val('legalName'), loginEmail: val('loginEmail'), loginPhone: val('loginPhone'),
-          tagline: val('tagline'), bio: val('bio'), upcomingDates: val('upcomingDates'),
-          logoBase64: e.target.result.split(',')[1], logoName: file.name,
-          agreeTerms: $('agreeTerms').checked, agreeAuthority: $('agreeAuthority').checked,
-          typedName: val('typedName'), agreementVersion: AGREEMENT_VERSION
-        };
-        fetch('/api/partner-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (x) {
-            if (x.ok && x.d.success) {
-              hiTrack('partner_application_sent');
-              $('form-area').style.display = 'none'; $('done').classList.add('active'); window.scrollTo(0, 0);
-            } else fail((x.d && x.d.error) || 'Something went wrong. Please try again.');
-          }).catch(function () { fail('Something went wrong. Please try again.'); });
+      var payload = {
+        gate: 'yes', ref: ref, company_url: val('company_url'),
+        communityName: val('communityName'), instagram: val('instagram'), communityType: val('communityType'),
+        frequency: val('frequency'), attendance: val('attendance'), ageRange: val('ageRange'),
+        description: val('description'), betweenEvents: val('betweenEvents'),
+        fullName: val('fullName'), role: val('role'), email: val('email'), phone: val('phone'), coLeaders: val('coLeaders'),
+        legalName: val('legalName'),
+        agreeTerms: $('agreeTerms').checked, agreeAuthority: $('agreeAuthority').checked,
+        typedName: val('typedName'), agreementVersion: AGREEMENT_VERSION
       };
-      reader.readAsDataURL(file);
+      fetch('/api/partner-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok && x.d.success) {
+            hiTrack('partner_application_sent');
+            $('form-area').style.display = 'none'; $('done').classList.add('active'); window.scrollTo(0, 0);
+          } else fail((x.d && x.d.error) || 'Something went wrong. Please try again.');
+        }).catch(function () { fail('Something went wrong. Please try again.'); });
     };
 
     show(1);
