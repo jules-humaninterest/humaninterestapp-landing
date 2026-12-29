@@ -126,7 +126,7 @@
       font-size: 64px; color: var(--yellow);
       text-transform: uppercase; line-height: 1.0; margin: 0;
     }
-    .hero-phones { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .hero-phones { width: 100%; height: auto; display: block; }
     @media (max-width: 768px) {
       .hero-section { padding: 48px 20px 40px; }
       .hero-inner { grid-template-columns: 1fr; }
@@ -238,20 +238,28 @@
     }
     .faq-answer.open { display: block; }
 
+
+    /* ── WHAT WE ASK (cards left, image right) ── */
+    .ask-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+    .ask-left { display: flex; flex-direction: column; gap: 16px; }
+    .ask-grid .what-cards { grid-template-columns: 1fr; }
+    .ask-img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    @media (max-width: 900px) { .ask-grid { grid-template-columns: 1fr; } }
+
     /* ── FINAL CTA ── */
     .cta-section {
-      padding: 100px 60px;
-      text-align: center;
+      padding: 80px 60px;
+      text-align: left;
       border-top: 1px solid var(--line);
     }
     .cta-inner {
-      max-width: 600px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: center; gap: 20px;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
     }
     .cta-title {
       font-family: 'Anton', sans-serif;
-      font-size: 56px; color: var(--yellow);
-      text-transform: uppercase; line-height: 1.0;
+      font-size: 64px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.0; margin: 0;
     }
     .cta-contact {
       font-size: 13px; color: var(--soft);
@@ -259,8 +267,8 @@
     .cta-contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
     .cta-contact a:hover { color: var(--text); }
     @media (max-width: 768px) {
-      .cta-section { padding: 64px 20px; }
-      .cta-title { font-size: 36px; }
+      .cta-section { padding: 56px 20px; }
+      .cta-title { font-size: 40px; }
     }
 
     /* ── APPLICATION FORM MODAL ── */
@@ -457,7 +465,7 @@
         <p class="aff-note">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
       </div>
       <div>
-        <img src="../hero-phones.png" alt="Hi app screens showing city feed, earnings dashboard, and popular content" class="hero-phones" />
+        <img src="/partners/partners-hero.webp" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1600" height="900" />
       </div>
     </div>
   </section>
@@ -539,12 +547,19 @@
   <section class="section">
     <div class="section-inner">
       <h2 class="section-heading">What we ask</h2>
-      <div class="what-cards">
-        <div class="what-card"><h4>Share your link</h4><p>Share your link with your community.</p></div>
-        <div class="what-card"><h4>Post weekly</h4><p>Post about once a week in your channel. We help draft.</p></div>
-        <div class="what-card"><h4>Launch with us</h4><p>Announce <span style="color:var(--yellow);">Hi</span> in our coordinated launch window.</p></div>
+      <div class="ask-grid">
+        <div class="ask-left">
+          <div class="what-cards">
+            <div class="what-card"><h4>Share your link</h4><p>Share your link with your community.</p></div>
+            <div class="what-card"><h4>Post weekly</h4><p>Post about once a week in your channel. We help draft.</p></div>
+            <div class="what-card"><h4>Launch with us</h4><p>Announce <span style="color:var(--yellow);">Hi</span> in our coordinated launch window.</p></div>
+          </div>
+          <p class="stack-p" style="margin-top:8px;"><strong>That's it.</strong></p>
+        </div>
+        <div class="ask-right">
+          <img src="/partners/partners-ask.jpg" alt="A group of runners on a seaside path, with the Hi app on a phone" class="ask-img" width="1600" height="900" loading="lazy" />
+        </div>
       </div>
-      <p class="stack-p" style="margin-top:16px;"><strong>That's it.</strong></p>
     </div>
   </section>
 
