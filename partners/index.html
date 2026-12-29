@@ -69,14 +69,9 @@
     }
 
     /* ── TYPOGRAPHY ── */
-    .hi-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 72px; color: var(--yellow);
-      line-height: 1.0; text-transform: uppercase; margin: 0;
-    }
-    @media (max-width: 768px) {
-      .hi-title { font-size: 40px; }
-    }
+    .hi-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
+    @media (max-width: 1000px) { .hi-title { font-size: 64px; } }
+    @media (max-width: 768px) { .hi-title { font-size: 40px; } }
     .hi-label {
       font-size: 12px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--soft);
@@ -84,14 +79,9 @@
     .hi-body {
       font-size: 15px; color: var(--muted); line-height: 1.75;
     }
-    .section-heading {
-      font-family: 'Anton', sans-serif;
-      font-size: 40px; color: var(--yellow);
-      text-transform: uppercase; margin: 0;
-    }
-    @media (max-width: 768px) {
-      .section-heading { font-size: 28px; }
-    }
+    .section-heading { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
+    @media (max-width: 1000px) { .section-heading { font-size: 64px; } }
+    @media (max-width: 768px) { .section-heading { font-size: 40px; } }
 
     /* ── PILL BUTTON (Apply now) ── */
     .btn-apply {
@@ -117,16 +107,13 @@
     }
     .hero-inner {
       max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1.2fr;
-      gap: 48px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 40px; align-items: center;
     }
     .hero-left { display: flex; flex-direction: column; gap: 20px; }
-    .hero-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 64px; color: var(--yellow);
-      text-transform: uppercase; line-height: 1.0; margin: 0;
-    }
+    .hero-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
     .hero-phones { width: 100%; height: auto; display: block; }
+    @media (max-width: 1000px) { .hero-title { font-size: 64px; } }
     @media (max-width: 768px) {
       .hero-section { padding: 48px 20px 40px; }
       .hero-inner { grid-template-columns: 1fr; }
@@ -256,16 +243,13 @@
       max-width: 1100px; margin: 0 auto;
       display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
     }
-    .cta-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 64px; color: var(--yellow);
-      text-transform: uppercase; line-height: 1.0; margin: 0;
-    }
+    .cta-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
     .cta-contact {
       font-size: 13px; color: var(--soft);
     }
     .cta-contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
     .cta-contact a:hover { color: var(--text); }
+    @media (max-width: 1000px) { .cta-title { font-size: 64px; } }
     @media (max-width: 768px) {
       .cta-section { padding: 56px 20px; }
       .cta-title { font-size: 40px; }
@@ -465,7 +449,7 @@
         <p class="aff-note">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
       </div>
       <div>
-        <img src="/partners/partners-hero.webp" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1600" height="900" />
+        <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1600" height="900" />
       </div>
     </div>
   </section>
@@ -473,7 +457,7 @@
   <!-- ── WHAT HI IS ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">What <span style="color:var(--yellow); text-transform:none;">Hi</span> is</h2>
+      <h2 class="section-heading">What <span style="color:var(--yellow);">Hi</span> is</h2>
       <p class="stack-p">A verified platform for real-world connection in New York. People meet through shared interests and the communities they already belong to.</p>
     </div>
   </section>
