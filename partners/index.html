@@ -107,8 +107,8 @@
     }
     .hero-inner {
       max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 40px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1.3fr;
+      gap: 32px; align-items: center;
     }
     .hero-left { display: flex; flex-direction: column; gap: 20px; }
     .hero-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
@@ -230,6 +230,8 @@
     .ask-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
     .ask-left { display: flex; flex-direction: column; gap: 16px; }
     .ask-grid .what-cards { grid-template-columns: 1fr; }
+    .what-card-end { border-color: var(--yellow); background: rgba(246,167,25,0.10); }
+    .what-card-end h4 { color: var(--yellow); font-size: 16px; margin: 0; }
     .ask-img { width: 100%; height: auto; display: block; border-radius: 16px; }
     @media (max-width: 900px) { .ask-grid { grid-template-columns: 1fr; } }
 
@@ -241,7 +243,13 @@
     }
     .cta-inner {
       max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;
+    }
+    .cta-left { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .cta-logo { height: 220px; width: auto; display: block; flex-shrink: 0; }
+    @media (max-width: 768px) {
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .cta-logo { height: 140px; }
     }
     .cta-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
     .cta-contact {
@@ -449,7 +457,7 @@
         <p class="aff-note">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
       </div>
       <div>
-        <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1600" height="900" />
+        <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="hero-phones" width="1262" height="819" />
       </div>
     </div>
   </section>
@@ -538,7 +546,7 @@
             <div class="what-card"><h4>Post weekly</h4><p>Post about once a week in your channel. We help draft.</p></div>
             <div class="what-card"><h4>Launch with us</h4><p>Announce <span style="color:var(--yellow);">Hi</span> in our coordinated launch window.</p></div>
           </div>
-          <p class="stack-p" style="margin-top:8px;"><strong>That's it.</strong></p>
+          <div class="what-card what-card-end"><h4>That's it.</h4></div>
         </div>
         <div class="ask-right">
           <img src="/partners/partners-ask.jpg" alt="A group of runners on a seaside path, with the Hi app on a phone" class="ask-img" width="1600" height="900" loading="lazy" />
@@ -631,9 +639,12 @@
   <!-- ── FINAL CTA ── -->
   <section class="cta-section">
     <div class="cta-inner">
-      <h2 class="cta-title">Ready to bring<br>your community?</h2>
-      <a class="btn-apply apply-link" id="btn-apply-bottom" href="/partners/apply/" onclick="hiTrack('partner_apply_click')">Apply to become a partner ›</a>
-      <p class="cta-contact">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
+      <div class="cta-left">
+        <h2 class="cta-title">Ready to bring<br>your community?</h2>
+        <a class="btn-apply apply-link" id="btn-apply-bottom" href="/partners/apply/" onclick="hiTrack('partner_apply_click')">Apply to become a partner ›</a>
+        <p class="cta-contact">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
+      </div>
+      <img src="/imagen_logo_hi.png" alt="Human Interest App" class="cta-logo" width="220" height="220" loading="lazy" />
     </div>
   </section>
 
