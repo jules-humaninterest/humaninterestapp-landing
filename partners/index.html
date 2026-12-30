@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hi. Community Partners — Bring your community to Hi.</title>
-  <meta name="description" content="Bring your community to Hi and earn on every member you bring. For leaders of New York communities with recurring in-person events." />
+  <title>Hi. Affiliate Program — Refer once, get paid every month.</title>
+  <meta name="description" content="Earn 50% recurring commission. Every membership you bring. Every month. Forever." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <style>
@@ -69,9 +69,14 @@
     }
 
     /* ── TYPOGRAPHY ── */
-    .hi-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
-    @media (max-width: 1000px) { .hi-title { font-size: 64px; } }
-    @media (max-width: 768px) { .hi-title { font-size: 40px; } }
+    .hi-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 72px; color: var(--yellow);
+      line-height: 1.0; text-transform: uppercase; margin: 0;
+    }
+    @media (max-width: 768px) {
+      .hi-title { font-size: 40px; }
+    }
     .hi-label {
       font-size: 12px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--soft);
@@ -79,9 +84,14 @@
     .hi-body {
       font-size: 15px; color: var(--muted); line-height: 1.75;
     }
-    .section-heading { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
-    @media (max-width: 1000px) { .section-heading { font-size: 64px; } }
-    @media (max-width: 768px) { .section-heading { font-size: 40px; } }
+    .section-heading {
+      font-family: 'Anton', sans-serif;
+      font-size: 40px; color: var(--yellow);
+      text-transform: uppercase; margin: 0;
+    }
+    @media (max-width: 768px) {
+      .section-heading { font-size: 28px; }
+    }
 
     /* ── PILL BUTTON (Apply now) ── */
     .btn-apply {
@@ -107,14 +117,16 @@
     }
     .hero-inner {
       max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1.3fr;
-      gap: 32px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 48px; align-items: center;
     }
     .hero-left { display: flex; flex-direction: column; gap: 20px; }
-    .hero-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
-    .hero-community { width: 100%; height: auto; display: block; border-radius: 16px; }
-    .hero-phones { width: 100%; height: auto; display: block; }
-    @media (max-width: 1000px) { .hero-title { font-size: 64px; } }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 64px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.0; margin: 0;
+    }
+    .hero-phones { width: 100%; height: auto; display: block; border-radius: 16px; }
     @media (max-width: 768px) {
       .hero-section { padding: 48px 20px 40px; }
       .hero-inner { grid-template-columns: 1fr; }
@@ -226,57 +238,29 @@
     }
     .faq-answer.open { display: block; }
 
-
-    .hi-brand { text-transform: none; }
-
-    /* ── HOW YOU EARN (text left, phones right) ── */
-    .earn-grid { display: grid; grid-template-columns: 0.75fr 1.45fr; gap: 32px; align-items: center; }
-    .earn-text { display: flex; flex-direction: column; gap: 24px; }
-    .earn-img { width: 100%; height: auto; display: block; }
-    @media (max-width: 900px) { .earn-grid { grid-template-columns: 1fr; gap: 32px; } }
-
-    /* ── WHAT HI IS (image left, text right) ── */
-    .whatis-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
-    .whatis-img { width: 100%; max-width: 220px; height: auto; display: block; border-radius: 16px; }
-    .whatis-text { display: flex; flex-direction: column; gap: 24px; }
-    .whatis-text .section-heading { line-height: 1; margin-top: -0.07em; }
-    @media (max-width: 900px) { .whatis-grid { grid-template-columns: 1fr; gap: 32px; } .whatis-img { max-width: 200px; } }
-
-    /* ── WHAT WE ASK (cards left, image right) ── */
-    .ask-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
-    .ask-left { display: flex; flex-direction: column; gap: 16px; }
-    .ask-grid .what-cards { grid-template-columns: 1fr; }
-    .what-card-end { border-color: var(--yellow); background: rgba(246,167,25,0.10); }
-    .what-card-end h4 { color: var(--yellow); font-size: 16px; margin: 0; }
-    .ask-img { width: 100%; height: auto; display: block; border-radius: 16px; }
-    @media (max-width: 900px) { .ask-grid { grid-template-columns: 1fr; } }
-
     /* ── FINAL CTA ── */
     .cta-section {
-      padding: 80px 60px;
-      text-align: left;
+      padding: 100px 60px;
+      text-align: center;
       border-top: 1px solid var(--line);
     }
     .cta-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;
+      max-width: 600px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
     }
-    .cta-left { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-    .cta-logo { height: 220px; width: auto; display: block; flex-shrink: 0; }
-    @media (max-width: 768px) {
-      .cta-inner { flex-direction: column; align-items: flex-start; }
-      .cta-logo { height: 140px; }
+    .cta-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.0;
     }
-    .cta-title { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 88px; line-height: 1.05; color: var(--yellow); text-transform: uppercase; margin: 0; }
     .cta-contact {
       font-size: 13px; color: var(--soft);
     }
     .cta-contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
     .cta-contact a:hover { color: var(--text); }
-    @media (max-width: 1000px) { .cta-title { font-size: 64px; } }
     @media (max-width: 768px) {
-      .cta-section { padding: 56px 20px; }
-      .cta-title { font-size: 40px; }
+      .cta-section { padding: 64px 20px; }
+      .cta-title { font-size: 36px; }
     }
 
     /* ── APPLICATION FORM MODAL ── */
@@ -407,20 +391,22 @@
       border-bottom: 1px solid transparent; padding-bottom: 2px;
     }
     .footer-links a:hover { color: var(--text); border-bottom-color: rgba(255,255,255,0.4); }
-
-    /* ── Community Partners additions ── */
-    .how-cards.three { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 900px) { .how-cards.three { grid-template-columns: 1fr; } }
-    .fifty-num.word { font-size: 64px; letter-spacing: 0.01em; }
-    .stack-p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 720px; margin: 0 0 12px; }
-    .stack-p strong { color: var(--text); font-weight: 600; }
-    .aff-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
-    .aff-note a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); }
-    .aff-note a:hover { color: var(--yellow); border-color: var(--yellow); }
-    .is-hidden { display: none !important; }
   </style>
   <!-- Analytics: Microsoft Clarity + Google Analytics 4 -->
   <script>
+    // The emailed setup link carries the person's email + token in the URL.
+    // Move them out of the address bar BEFORE analytics loads, so neither
+    // Google Analytics nor Clarity ever sees them.
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search);
+        if (p.get('setup') === '1') {
+          var d = { e: p.get('e') || '', t: p.get('t') || '' };
+          if (d.e || d.t) sessionStorage.setItem('hiSetup', JSON.stringify(d));
+          history.replaceState(null, '', location.pathname + '?setup=1');
+        }
+      } catch (e) {}
+    })();
     window.hiTrack = function (name) {
       try { if (window.clarity) clarity('event', name); } catch (e) {}
       try { if (window.gtag) gtag('event', name); } catch (e) {}
@@ -445,7 +431,6 @@
 </head>
 <body>
 
-
   <!-- NAV -->
   <nav class="site-nav">
     <div class="site-nav-inner">
@@ -460,35 +445,18 @@
     </div>
   </nav>
 
-
   <!-- ── HERO ── -->
   <section class="hero-section">
     <div class="hero-inner">
       <div class="hero-left">
-        <p class="hi-label"><span class="hi-brand">Hi</span> Community Partners</p>
-        <h1 class="hero-title">Bring your<br>community to Hi.</h1>
-        <p class="hi-body">Bring your community to <span style="color:var(--yellow);">Hi</span> and earn on every member you bring.</p>
-        <p class="hi-body" style="color:var(--text); font-size:14px; border-left:2px solid var(--yellow); padding-left:14px; margin-top:-8px;">For leaders of New York communities with recurring in-person events.</p>
-        <a class="btn-apply apply-link" id="btn-apply-hero" href="/partners/apply/" onclick="hiTrack('partner_apply_click')">Apply to become a partner ›</a>
-        <p class="aff-note">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
+        <p class="hi-label">The <span style="color:var(--yellow);">Hi</span> Affiliate Program</p>
+        <h1 class="hero-title">Refer once,<br>get paid every month.</h1>
+        <p class="hi-body">Earn 50% recurring commission. Every membership you bring. Every month. Forever.</p>
+        <p class="hi-body" style="color:var(--text); font-size:14px; border-left:2px solid var(--yellow); padding-left:14px; margin-top:-8px;"><span style="color:var(--yellow); font-weight:600;">Hi.</span> Human Interest is a verified platform for real-world connection in New York. Dating, friendship, community, and everything in between.</p>
+        <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
       </div>
       <div>
-        <img src="/partners/partners-community.jpg" alt="Friends gathered around a coffee table with books and wine: bring your people, find more of them" class="hero-community" width="1600" height="900" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ── WHAT HI IS ── -->
-  <section class="section">
-    <div class="section-inner">
-      <div class="whatis-grid">
-        <div class="whatis-img-wrap">
-          <img src="/partners/partners-what-is-hi.jpg" alt="Two friends sharing earphones: bringing people together over things they love" class="whatis-img" width="900" height="1125" loading="lazy" />
-        </div>
-        <div class="whatis-text">
-          <h2 class="section-heading">What <span style="color:var(--yellow);">Hi</span> is</h2>
-          <p class="stack-p">A verified platform for real-world connection in New York. People meet through shared interests and the communities they already belong to.</p>
-        </div>
+        <img src="../hero-phones.png" alt="Hi app screens showing city feed, earnings dashboard, and popular content" class="hero-phones" />
       </div>
     </div>
   </section>
@@ -497,22 +465,42 @@
   <section class="section">
     <div class="section-inner">
       <h2 class="section-heading">How it works</h2>
-      <div class="how-cards three">
+      <div class="how-cards">
         <div class="how-card">
           <span class="how-card-num">01</span>
-          <p class="how-card-title">Apply and sign</p>
-          <p class="how-card-body">One form, about 5 minutes. You tell us about your community and accept the partner agreement.</p>
+          <p class="how-card-title">Apply</p>
+          <p class="how-card-body">Fill in one short form. It takes about two minutes.</p>
         </div>
         <div class="how-card">
           <span class="how-card-num">02</span>
-          <p class="how-card-title">We build your channel</p>
-          <p class="how-card-body">Our team builds your channel from your own content, with your photos and your words.</p>
+          <p class="how-card-title">Get approved</p>
+          <p class="how-card-body">Our team reviews your application and welcomes you by email.</p>
         </div>
         <div class="how-card">
           <span class="how-card-num">03</span>
-          <p class="how-card-title">Share your link</p>
-          <p class="how-card-body">You share your link with your people, and every member who joins through it counts for you.</p>
+          <p class="how-card-title">Set up your account</p>
+          <p class="how-card-body">Create your <span style="color:var(--yellow);">Hi</span> profile and add your payout details.</p>
         </div>
+        <div class="how-card">
+          <span class="how-card-num">04</span>
+          <p class="how-card-title">Share &amp; earn</p>
+          <p class="how-card-body">Get your personal link, code and QR, and earn 50% every month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOR THE PEOPLE ── -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-heading">For the people New York listens to.</h2>
+      <div class="chips">
+        <span class="chip">Creators</span>
+        <span class="chip">Podcasters &amp; writers</span>
+        <span class="chip">Matchmakers &amp; coaches</span>
+        <span class="chip">Fitness &amp; wellness</span>
+        <span class="chip">Event organizers</span>
+        <span class="chip">City guides</span>
       </div>
     </div>
   </section>
@@ -522,146 +510,183 @@
     <div class="section-inner">
       <h2 class="section-heading">What you get</h2>
       <div class="fifty-card">
-        <div class="fifty-num word">Monthly</div>
+        <div class="fifty-num">50%</div>
         <div class="fifty-text">
-          <h3>Recurring revenue on every member you bring</h3>
-          <p>Bring them in once. Earn every month they stay.</p>
+          <h3>Recurring commission</h3>
+          <p>Bring them in once. Earn forever.</p>
         </div>
       </div>
       <div class="what-cards">
         <div class="what-card">
-          <h4>A channel built by our team</h4>
-          <p>From your own content, with your photos and your words.</p>
+          <h4>Your affiliate dashboard</h4>
+          <p>Track your referrals and earnings in the <span style="color:var(--yellow);">Hi</span> app.</p>
         </div>
         <div class="what-card">
-          <h4>A verified host profile</h4>
-          <p>Your link and QR cards, ready to share.</p>
+          <h4>Personal referral tools</h4>
+          <p>Your own link, referral code and QR code.</p>
         </div>
         <div class="what-card">
-          <h4>An earnings dashboard</h4>
-          <p>See who joined and what you earned, in the <span style="color:var(--yellow);">Hi</span> app.</p>
+          <h4>Creative resources</h4>
+          <p>Brand kit, creator brief and ready-to-use assets.</p>
         </div>
-        <div class="what-card">
-          <h4>Your events in the calendar</h4>
-          <p>Your events listed in the <span style="color:var(--yellow);">Hi</span> calendar.</p>
+        <div class="what-card" style="border-color:rgba(246,167,25,0.3); background:rgba(246,167,25,0.06);">
+          <h4 style="color:var(--yellow);">Free first month for your audience</h4>
+          <p>Everyone you refer gets their first month free. An easy yes.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── HOW YOU EARN ── -->
+  <!-- ── SHARE HI ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">How you earn</h2>
-      <div class="earn-grid">
-        <div class="earn-text">
-          <p class="stack-p">You earn every month, on every paying member who joins <span style="color:var(--yellow);">Hi</span> through your link, for as long as they stay.</p>
-          <p class="stack-p">You get a statement showing every member and every dollar. The full terms are in the Community Partner Agreement, which you read and accept when you apply.</p>
-        </div>
-        <div>
-          <img src="/partners/partners-hero.png" alt="Hi app: a host profile, a community channel feed and the earnings dashboard" class="earn-img" width="1262" height="819" loading="lazy" />
-        </div>
+      <h2 class="section-heading">Share <span style="color:var(--yellow); text-transform:none;">Hi</span> wherever you create.</h2>
+      <div class="chips">
+        <span class="chip">Instagram</span>
+        <span class="chip">TikTok</span>
+        <span class="chip">YouTube</span>
+        <span class="chip">Newsletters</span>
+        <span class="chip">Podcasts</span>
+        <span class="chip">Blogs &amp; websites</span>
+        <span class="chip">Group chats</span>
+        <span class="chip">In-person events</span>
+        <span class="chip">Substack</span>
       </div>
     </div>
   </section>
 
-  <!-- ── WHAT WE ASK ── -->
+  <!-- ── RESOURCES ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">What we ask</h2>
-      <div class="ask-grid">
-        <div class="ask-left">
-          <div class="what-cards">
-            <div class="what-card"><h4>Share your link</h4><p>Share your link with your community.</p></div>
-            <div class="what-card"><h4>Post weekly</h4><p>Post about once a week in your channel. We help draft.</p></div>
-            <div class="what-card"><h4>Launch with us</h4><p>Announce <span style="color:var(--yellow);">Hi</span> in our coordinated launch window.</p></div>
-          </div>
-          <div class="what-card what-card-end"><h4>That's it.</h4></div>
+      <h2 class="section-heading">Everything you need to get started.</h2>
+      <div class="resource-cards">
+        <div class="resource-card">
+          <h4>Brand Kit</h4>
+          <p>Logos, colors, typography and brand guidelines.</p>
+          <!-- Set BRAND_KIT_URL to your file URL, or remove the <a> if not ready -->
+          <a href="#" id="link-brand-kit">Download brand kit ›</a>
         </div>
-        <div class="ask-right">
-          <img src="/partners/partners-ask.jpg" alt="A group of runners on a seaside path, with the Hi app on a phone" class="ask-img" width="1600" height="900" loading="lazy" />
+        <div class="resource-card">
+          <h4>Creator Brief</h4>
+          <p>Content ideas, hooks and messaging examples.</p>
+          <a href="#" id="link-creator-brief">View creator brief ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Media Assets</h4>
+          <p>App screenshots, images and stories.</p>
+          <a href="/press" id="link-media-assets">Explore media assets ›</a>
+        </div>
+        <div class="resource-card">
+          <h4>Manifesto</h4>
+          <p>Who we are, what we believe in and why we exist.</p>
+          <a href="/#about" id="link-manifesto">Read our manifesto ›</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── WHAT STAYS YOURS ── -->
-  <section class="section">
-    <div class="section-inner">
-      <h2 class="section-heading">What stays yours</h2>
-      <p class="stack-p">It's non-exclusive. Keep your brand, your Instagram, your WhatsApp, your ticketing and your community.</p>
-      <p class="stack-p">Either side can end it with 30 days' notice, with no penalty.</p>
     </div>
   </section>
 
   <!-- ── FAQ ── -->
   <section class="section">
     <div class="section-inner">
-      <h2 class="section-heading">Questions, answered</h2>
+      <h2 class="section-heading">Got questions?</h2>
       <div class="faq-list" role="list">
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>How much does Hi cost for members?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">Hi is a paid membership at $9.99 a month. There are no ads and we never sell data.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>Do my members need a full membership?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">Yes. Members join Hi as paying members, and you earn on each member who joins through your link.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>How much do I have to post?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">About once a week in your channel, and we help draft. You also announce Hi during our coordinated launch window.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>Do I have to give up my other tools?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">No. You keep your brand, community, content and tools: Instagram, WhatsApp, ticketing and anything else you use today.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>Are members verified?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">Yes. Every member on Hi passes a live face check, so there are no bots and no catfish.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>How and when do I get paid?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">You get paid regularly, with a statement showing every member and every dollar. You add your tax and payout details once you are approved.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
-            <span>Can I leave?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">Yes. Either side can end the partnership with 30 days' notice, with no penalty.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── PARTNER KIT ── -->
-  <section class="section">
-    <div class="section-inner">
-      <h2 class="section-heading">Partner kit</h2>
-      <p class="stack-p">Everything you need to decide before you apply.</p>
-      <div class="resource-cards">
-        <div class="resource-card"><h4>Manifesto</h4><p>Who we are, what we believe in and why we exist.</p><a href="#" id="kit-manifesto">Read our manifesto ›</a></div>
-        <div class="resource-card"><h4>Full Picture</h4><p>The whole <span style="color:var(--yellow);">Hi</span> story and plan.</p><a href="#" id="kit-picture">Open the Full Picture ›</a></div>
-        <div class="resource-card"><h4>Partner Playbook</h4><p>How the partnership works, step by step.</p><a href="#" id="kit-playbook">Open the Playbook ›</a></div>
-        <div class="resource-card"><h4>Sample agreement</h4><p>Read the agreement before you apply.</p><a href="#" id="kit-agreement">Read the sample agreement ›</a></div>
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Who can become an affiliate?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Creators, podcasters, writers, coaches, instructors, event organizers and city guides whose audience trusts their recommendations.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Do I need a large social media following?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">No. We care about the trust you have with your audience more than its size.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I become an affiliate?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Fill in one short application. Once approved, you'll get an email with everything you need to set up your affiliate account.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I get my referral link?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Once your affiliate account is set up, your personal link, code and QR appear in the <span style="color:var(--yellow);">Hi</span> app.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I track my referrals?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Your affiliate dashboard in the <span style="color:var(--yellow);">Hi</span> app shows who joined with your code and what you have earned.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How much can I earn?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">50% of every membership you bring. Every month. Forever.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Can I create my own content?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Yes. Share <span style="color:var(--yellow);">Hi</span> in your own voice. Our brand kit and creator brief are there to help.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Is being an affiliate the same as being a host?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">No. You need a profile in the <span style="color:var(--yellow);">Hi</span> app, but affiliates don't have a Host badge or their own channel.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Where can I get promotional materials?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">In the resources section on this page: brand kit, creator brief, media assets and our manifesto.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How will I get paid?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Commissions are paid monthly by bank transfer, on the 15th of the following month. You'll need to complete the account setup with your bank details before your first payment.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Is it free to join?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">Yes. There are no fees, no minimums, and no cost to become a <span style="color:var(--yellow);">Hi</span> affiliate.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>When can I start sharing?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">As soon as you're approved. Memberships open to the public on January 21, 2027 — the earlier you share, the more founding members you'll bring in.</div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -669,12 +694,10 @@
   <!-- ── FINAL CTA ── -->
   <section class="cta-section">
     <div class="cta-inner">
-      <div class="cta-left">
-        <h2 class="cta-title">Ready to bring<br>your community?</h2>
-        <a class="btn-apply apply-link" id="btn-apply-bottom" href="/partners/apply/" onclick="hiTrack('partner_apply_click')">Apply to become a partner ›</a>
-        <p class="cta-contact">Your community lives online? <a href="/affiliates">The affiliate program is here.</a></p>
-      </div>
-      <img src="/imagen_logo_hi.png" alt="Human Interest App" class="cta-logo" width="220" height="220" loading="lazy" />
+      <h2 class="cta-title">Refer once.<br>Get paid every month.</h2>
+      <p class="hi-body">Apply in two minutes.</p>
+      <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
+      <p class="cta-contact">Have questions? <a href="mailto:support@humaninterestapp.com">Get in touch.</a></p>
     </div>
   </section>
 
@@ -691,43 +714,416 @@
         <a href="mailto:support@humaninterestapp.com">Support</a>
         <a href="mailto:support@humaninterestapp.com">Contact</a>
         <a href="/affiliates">Affiliate Program</a>
-        <a href="/partners">Community Partners</a>
       </div>
     </div>
   </footer>
 
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" data-clarity-mask="true">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+
+      <!-- STEP 1: Application form -->
+      <div id="step-form">
+        <h2 id="modal-title">Become a <span style="color:var(--yellow);">Hi</span> affiliate.</h2>
+        <p class="modal-sub">Tell us a little about you. It takes about two minutes.</p>
+
+        <form id="affiliate-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Full name *</label>
+              <input type="text" id="f-name" name="full_name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email address *</label>
+              <input type="email" id="f-email" name="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-phone">Phone number *</label>
+              <input type="tel" id="f-phone" name="phone" required placeholder="+1 212 555 0100" />
+            </div>
+            <div class="form-group">
+              <label for="f-city">City *</label>
+              <input type="text" id="f-city" name="city" required placeholder="New York" />
+            </div>
+          </div>
+          <div class="section-divider">
+            Your social profiles *
+            <div class="section-divider-sub">Add at least one. A handle or a link is enough.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-ig">Instagram</label>
+              <input type="text" id="f-ig" name="instagram" placeholder="@handle or link" />
+            </div>
+            <div class="form-group">
+              <label for="f-tt">TikTok</label>
+              <input type="text" id="f-tt" name="tiktok" placeholder="@handle or link" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-yt">YouTube</label>
+              <input type="text" id="f-yt" name="youtube" placeholder="Channel link" />
+            </div>
+            <div class="form-group">
+              <label for="f-sub">Substack / Newsletter</label>
+              <input type="text" id="f-sub" name="substack" placeholder="Link" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-pod">Podcast</label>
+              <input type="text" id="f-pod" name="podcast" placeholder="Link" />
+            </div>
+            <div class="form-group">
+              <label for="f-web">Website / Blog</label>
+              <input type="url" id="f-web" name="website" placeholder="https://" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-li">LinkedIn</label>
+              <input type="text" id="f-li" name="linkedin" placeholder="Profile link" />
+            </div>
+            <div class="form-group">
+              <label for="f-other">Other</label>
+              <input type="text" id="f-other" name="other" placeholder="Anything else" />
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="f-agree" name="agree" required />
+            <label for="f-agree">
+              I have read and agree to the
+              <a href="../affiliate-agreement.pdf" target="_blank" rel="noopener">Affiliate Program Agreement</a>
+              and
+              <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. *
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-submit" disabled>Submit application ›</button>
+        </form>
+      </div>
+
+      <!-- STEP 2: Confirmation -->
+      <div class="confirm-screen" id="step-confirm">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>Application received!</h2>
+        <p>Thank you for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program.</p>
+        <p>We're reviewing your application. Keep an eye on your inbox for the next steps.</p>
+      </div>
+
+      <!-- STEP 3: Setup -->
+      <div class="confirm-screen" id="step-setup">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>Set up your account</h2>
+        <p>Thanks for applying to the <span style="color:var(--yellow);">Hi</span> Affiliate Program. Complete the steps below to set up your affiliate account.</p>
+        <div style="width:100%; text-align:left; margin-top:8px;">
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Step 1 — Create your Hi profile</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Download the app and create your personal profile.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px;">
+            <a href="https://apps.apple.com/us/app/human-interest-app/id6758516908" target="_blank" rel="noopener" style="font-size:13px; color:var(--yellow); border:1px solid var(--yellow); border-radius:999px; padding:8px 18px; text-decoration:none; background:rgba(246,167,25,0.1);">App Store ›</a>
+            <a href="https://play.google.com/store/apps/details?id=com.jeuxdevelopers.human_interest" target="_blank" rel="noopener" style="font-size:13px; color:var(--yellow); border:1px solid var(--yellow); border-radius:999px; padding:8px 18px; text-decoration:none; background:rgba(246,167,25,0.1);">Google Play ›</a>
+          </div>
+
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Step 2 — Your account information</p>
+          <div class="form-group"><label>Full legal name *</label><input type="text" id="setup-name" placeholder="Prefilled from application" /></div>
+          <div class="form-group"><label>Email address *</label><input type="email" id="setup-email" placeholder="Prefilled from application" /></div>
+          <div class="form-group"><label>Phone number used in the Hi app *</label><input type="tel" id="setup-phone" placeholder="+1 212 555 0100" /></div>
+          <p style="font-size:12px; color:var(--soft); margin-top:-12px; margin-bottom:16px;">Use the exact phone number you registered in the app, including the country code.</p>
+          <div class="form-group"><label>Hi app username *</label><input type="text" id="setup-username" placeholder="@username" /></div>
+          <div class="form-group" style="margin-bottom:28px;"><label>Legal billing address *</label><input type="text" id="setup-address" placeholder="123 Main St, New York, NY 10001" /></div>
+
+          <p style="font-size:13px; font-weight:700; color:var(--yellow); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em;">Step 3 — Payment &amp; tax information</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">So we can pay your commission. Your details are sent securely.</p>
+          <div class="form-group"><label>Account holder name *</label><input type="text" id="setup-holder" required placeholder="Full name as it appears on your bank account" /></div>
+          <div class="form-group"><label>Bank name *</label><input type="text" id="setup-bank" required placeholder="Bank of America" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Account number *</label><input type="text" id="setup-acct" required placeholder="••••••••" /></div>
+            <div class="form-group"><label>Routing number (US) / SWIFT (international) *</label><input type="text" id="setup-routing" required placeholder="021000021" /></div>
+          </div>
+          <div class="form-group">
+            <label>Tax form — W-9 if US-based, W-8BEN if outside the US *</label>
+            <div id="upload-zone" style="border:2px dashed rgba(255,255,255,0.15); border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:border-color 0.15s;" onclick="document.getElementById('tax-file').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+              <div style="font-size:24px; color:var(--soft); margin-bottom:8px;">⬆</div>
+              <span id="upload-label" style="font-size:13px; color:rgba(255,255,255,0.3);">Choose file</span>
+              <input type="file" id="tax-file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="showFileName(this)" />
+            </div>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="submitSetup()">Complete affiliate setup ›</button>
+      </div>
+
+      <!-- STEP 4: Done -->
+      <div class="confirm-screen" id="step-done">
+        <div class="confirm-logo"><img src="../imagen_logo_hi.png" alt="Hi." /></div>
+        <h2>You're all set!</h2>
+        <p>We've received your details.</p>
+        <p>We'll email you as soon as your affiliate link is ready to share.</p>
+      </div>
+
+    </div><!-- /.modal -->
+  </div><!-- /.modal-overlay -->
+
   <script>
-    // Kit links: leave '' to hide a button until the file is ready.
-    var KIT_LINKS = {
-      'kit-manifesto': '',
-      'kit-picture':   '',
-      'kit-playbook':  '',
-      'kit-agreement': ''
+    // ── Resource link config — set URLs here, leave '#' to hide ──
+    var RESOURCE_LINKS = {
+      'link-brand-kit':     'https://drive.google.com/drive/folders/1Kg_N2T9ByWx1FWPrAgRG1DS-NBkW0Arf?usp=sharing',
+      'link-creator-brief': '',   // e.g. '../creator-brief.pdf'
+      'link-media-assets':  'https://drive.google.com/drive/folders/1Kg_N2T9ByWx1FWPrAgRG1DS-NBkW0Arf?usp=sharing',
+      'link-manifesto':     ''    // paste the manifesto URL when ready
     };
-    Object.keys(KIT_LINKS).forEach(function (id) {
-      var el = document.getElementById(id); if (!el) return;
-      var url = KIT_LINKS[id];
-      if (!url) { var c = el.closest('.resource-card'); (c || el).style.display = 'none'; } else { el.href = url; }
+    Object.keys(RESOURCE_LINKS).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var url = RESOURCE_LINKS[id];
+      if (!url || url === '#') { var c = el.closest('.resource-card'); (c || el).style.display = 'none'; }
+      else { el.href = url; if (/^https?:/.test(url)) { el.target = '_blank'; el.rel = 'noopener'; } }
     });
+    // Hide the whole resources section while none of its cards has a link yet
     (function () {
-      var cards = document.querySelectorAll('#kit-manifesto, #kit-picture, #kit-playbook, #kit-agreement');
-      var any = Array.prototype.some.call(cards, function (a) { var c = a.closest('.resource-card'); return c && c.style.display !== 'none'; });
-      if (!any) { var sec = cards[0] && cards[0].closest('section'); if (sec) sec.style.display = 'none'; }
+      var cards = document.querySelectorAll('.resource-cards .resource-card');
+      var any = Array.prototype.some.call(cards, function (c) { return c.style.display !== 'none'; });
+      if (!any) { var sec = document.querySelector('.resource-cards'); sec = sec && sec.closest('section'); if (sec) sec.style.display = 'none'; }
     })();
-    // Carry ?ref=LEADID to the application form
-    try {
-      var ref = new URLSearchParams(location.search).get('ref');
-      if (ref) document.querySelectorAll('.apply-link').forEach(function (a) {
-        a.href = '/partners/apply/?ref=' + encodeURIComponent(ref);
+
+    // ── Modal open / close ──
+    function openModal(e) {
+      if (e) { e.preventDefault(); hiTrack('apply_click'); }
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── Enable submit only when checkbox checked + required fields filled ──
+    var form = document.getElementById('affiliate-form');
+    var submitBtn = document.getElementById('btn-submit');
+    var checkbox = document.getElementById('f-agree');
+    var socialFields = ['f-ig','f-tt','f-yt','f-sub','f-pod','f-web','f-li','f-other'];
+    function checkForm() {
+      var required = form.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]');
+      var allFilled = true;
+      required.forEach(function(el) {
+        if (!el.value.trim()) allFilled = false;
       });
-    } catch (e) {}
+      var hasSocial = socialFields.some(function(id) {
+        var el = document.getElementById(id);
+        return el && el.value.trim().length > 0;
+      });
+      submitBtn.disabled = !(checkbox.checked && allFilled && hasSocial);
+    }
+    var formStarted = false;
+    form.addEventListener('input', function() {
+      if (!formStarted) { formStarted = true; hiTrack('form_start'); }
+    });
+    form.addEventListener('input', checkForm);
+    form.addEventListener('change', checkForm);
+
+    // ── Form submit → POST to /api/apply ──
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var applicantName  = document.getElementById('f-name').value.trim();
+      var applicantEmail = document.getElementById('f-email').value.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName:     applicantName,
+          email:        applicantEmail,
+          phone:        document.getElementById('f-phone').value.trim(),
+          country:      document.getElementById('f-city').value.trim(),
+          basedInNyc:   'yes',
+          platform:     [
+            document.getElementById('f-ig').value.trim(),
+            document.getElementById('f-tt').value.trim(),
+            document.getElementById('f-yt').value.trim(),
+            document.getElementById('f-sub').value.trim(),
+            document.getElementById('f-pod').value.trim(),
+            document.getElementById('f-web').value.trim(),
+            document.getElementById('f-li').value.trim(),
+            document.getElementById('f-other').value.trim()
+          ].filter(Boolean).join(', ') || 'Not specified',
+          socials: {
+            instagram: document.getElementById('f-ig').value.trim(),
+            tiktok:    document.getElementById('f-tt').value.trim(),
+            youtube:   document.getElementById('f-yt').value.trim(),
+            substack:  document.getElementById('f-sub').value.trim(),
+            podcast:   document.getElementById('f-pod').value.trim(),
+            website:   document.getElementById('f-web').value.trim(),
+            linkedin:  document.getElementById('f-li').value.trim(),
+            other:     document.getElementById('f-other').value.trim()
+          },
+          audienceSize: '',
+          niche:        '',
+          whyPartner:   ''
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data.success) {
+          document.getElementById('setup-name').value  = applicantName;
+          document.getElementById('setup-email').value = applicantEmail;
+          hiTrack('application_sent');
+          showStep('step-confirm');
+        } else {
+          hiTrack('application_error');
+          alert('Something went wrong. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit application ›';
+        }
+      })
+      .catch(function() {
+        hiTrack('application_error');
+        alert('Something went wrong. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit application ›';
+      });
+    });
+
+    // Step 3 (setup) is internal — only reached via direct link, not from confirmation screen
+
+    // ── Setup submit → POST to /api/setup ──
+    function submitSetup() {
+      var taxFile = document.getElementById('tax-file').files[0];
+      if (!taxFile) { alert('Please upload your tax form (W-9 or W-8BEN).'); return; }
+      if (taxFile.size > 3 * 1024 * 1024) { alert('Your file is too large. Please upload a PDF, JPG or PNG under 3 MB.'); return; }
+
+      var setupBtn = document.querySelector('#step-setup .btn-submit');
+      setupBtn.disabled = true;
+      setupBtn.textContent = 'Sending…';
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var base64 = e.target.result.split(',')[1];
+        fetch('/api/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email:         document.getElementById('setup-email').value.trim(),
+            token:         setupToken,
+            fullName:      document.getElementById('setup-name').value.trim(),
+            phone:         document.getElementById('setup-phone').value.trim(),
+            username:      document.getElementById('setup-username').value.trim(),
+            address:       document.getElementById('setup-address').value.trim(),
+            holderName:    document.getElementById('setup-holder').value.trim(),
+            bankName:      document.getElementById('setup-bank').value.trim(),
+            accountNumber: document.getElementById('setup-acct').value.trim(),
+            routingSwift:  document.getElementById('setup-routing').value.trim(),
+            fileBase64:    base64,
+            fileName:      taxFile.name,
+            fileMime:      taxFile.type,
+          })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.success) {
+            hiTrack('setup_done');
+            showStep('step-done');
+          } else {
+            alert('Something went wrong. Please try again.');
+            setupBtn.disabled = false;
+            setupBtn.textContent = 'Complete affiliate setup ›';
+          }
+        })
+        .catch(function() {
+          alert('Something went wrong. Please try again.');
+          setupBtn.disabled = false;
+          setupBtn.textContent = 'Complete affiliate setup ›';
+        });
+      };
+      reader.readAsDataURL(taxFile);
+    }
+
+    function showStep(stepId) {
+      ['step-form','step-confirm','step-setup','step-done'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (id === stepId) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+          if (id === 'step-form') el.style.display = 'none';
+        }
+      });
+      if (stepId !== 'step-form') document.getElementById('step-form').style.display = 'none';
+    }
+
+    // ── Emailed setup link: /affiliates?setup=1&e=<email>&t=<token> ──
+    var setupToken = '';
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('setup') !== '1') return;
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('hiSetup') || '{}'); } catch (err) {}
+      var e = saved.e || '';
+      setupToken = saved.t || '';
+      var emailInput = document.getElementById('setup-email');
+      emailInput.value = e;
+      emailInput.readOnly = true;
+      openModal();
+      showStep('step-setup');
+      hiTrack('setup_opened');
+    })();
+
+    // ── Direct link to the form: /affiliates/form  (or /affiliates?apply=1, or /affiliates#apply) ──
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('setup') === '1') return;
+      // A Vercel rewrite keeps the browser URL as /affiliates/form, so also check the path.
+      var path = window.location.pathname.replace(/\/+$/, '');
+      if (params.get('apply') === '1' || window.location.hash === '#apply' || path === '/affiliates/form') {
+        openModal();
+        hiTrack('apply_click');
+      }
+    })();
+
+    // ── Tax file upload UI ──
+    function showFileName(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('upload-label').textContent = input.files[0].name;
+        document.getElementById('upload-zone').style.borderColor = 'rgba(246,167,25,0.5)';
+      }
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      var input = document.getElementById('tax-file');
+      input.files = e.dataTransfer.files;
+      showFileName(input);
+    }
+
+    // ── FAQ accordion ──
     function toggleFaq(btn) {
-      var answer = btn.nextElementSibling, icon = btn.querySelector('.faq-icon');
+      var answer = btn.nextElementSibling;
+      var icon   = btn.querySelector('.faq-icon');
       var isOpen = answer.classList.contains('open');
-      document.querySelectorAll('.faq-answer').forEach(function (a) { a.classList.remove('open'); });
-      document.querySelectorAll('.faq-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.querySelector('.faq-icon').textContent = '+'; });
-      if (!isOpen) { answer.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); icon.textContent = '−'; }
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
+      document.querySelectorAll('.faq-btn').forEach(function(b) {
+        b.setAttribute('aria-expanded','false');
+        b.querySelector('.faq-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        answer.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        icon.textContent = '−';
+      }
     }
   </script>
+
 </body>
 </html>
