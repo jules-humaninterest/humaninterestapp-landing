@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Human Interest App is a verified membership for your city's social life — host-led channels and real-life events, available on iOS and Android."
+    content="Human Interest App is a verified membership for your city's social life — community-partner-led channels and real-life events, available on iOS and Android."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -824,6 +824,7 @@
         font-size: 28px;
       }
     }
+      #about { scroll-margin-top: 54px; }
   </style>
   <!-- Analytics: Microsoft Clarity + Google Analytics 4 -->
   <script>
@@ -859,7 +860,6 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#how-it-works">How it works</a>
-        <a href="#for-hosts">For Hosts</a>
         <a href="#team">Team</a>
         <a href="#download">Download</a>
         <a href="/affiliates">Affiliates</a>
@@ -905,9 +905,9 @@
 
       <!-- Single column text -->
       <div style="display:flex; flex-direction:column; gap:20px; width:100%; border-top:1px solid var(--line); padding-top:40px;">
-        <p class="hi-body">Hi is a paid, verified membership that connects people through shared interests — in the app daily, in real life weekly. Hi brings people into interest-based communities built around what they love — and every channel is both a feed and a scene: it aggregates the best content across its vertical, carries daily original content from the hosts and creators who run it, and turns all of it into real plans, real events, real people.</p>
+        <p class="hi-body">Hi is a paid, verified membership that connects people through shared interests — in the app daily, in real life weekly. Hi brings people into interest-based communities built around what they love — and every channel is both a feed and a scene: it aggregates the best content across its vertical, carries daily original content from the Community Partners and creators who run it, and turns all of it into real plans, real events, real people.</p>
         <p class="hi-body">Home is the first space. Work is the second. Hi is the third space — the one you check every day and live out loud every week. Community-first, connection-second: a new category between social and meeting people that works better than either.</p>
-        <p class="hi-body">Every member is a real, verified human — no bots, no fakes, no anonymous crowds. Every community is run by hosts with a real stake in the room. And everything in the app is built to lead somewhere: a thread becomes a plan, a plan becomes a night, a night becomes your people.</p>
+        <p class="hi-body">Every member is a real, verified human — no bots, no fakes, no anonymous crowds. Every community is run by Community Partners with a real stake in the room. And everything in the app is built to lead somewhere: a thread becomes a plan, a plan becomes a night, a night becomes your people.</p>
         <p class="hi-body">No ads. No selling your data. No attention harvesting. Hi is member-supported, so we answer to you — not to advertisers. Other apps are built to keep you looking. We're built to help you find.</p>
         <p class="hi-body">We're starting in New York, one community at a time, because real connection happens locally before it happens anywhere else.</p>
         <p class="hi-pull">The Daily Habit for Your Social Life.<br>Doors open January 21, 2027.</p>
@@ -967,7 +967,7 @@
     </div>
   </section>
 
-  <!-- 4. LEAD A COMMUNITY / FOR HOSTS — coded section -->
+  <!-- 4. LEAD A COMMUNITY / COMMUNITY PARTNERS — coded section -->
   <section id="for-hosts" class="hi-section">
     <div class="hi-section-inner">
 
@@ -977,14 +977,14 @@
         <div class="lead-content">
           <p class="hi-label">FOR COMMUNITY LEADERS</p>
           <p class="hi-body">Run a community? The founding class is forming.</p>
-          <p class="hi-body">Hosts earn 50% on every member they bring. For life.</p>
-          <a class="hi-btn" href="mailto:host@humaninterestapp.com">Become a Founding Host</a>
+          <p class="hi-body">Community Partners earn on every member they bring.</p>
+          <a class="hi-btn" href="/partners">Become a Community Partner</a>
           <img src="imagen_Leadacommunity.jpg" alt="Lead a Community" class="screens-img" style="margin-top:16px; width:110%; margin-left:-8%;" onerror="this.style.display='none'" />
         </div>
 
         <!-- Right: big title -->
         <div class="lead-title-block">
-          <h2 class="hi-title">LEAD A<br>COMMUNITY?<br>HOST ON<br>HUMAN<br>INTEREST APP.</h2>
+          <h2 class="hi-title">LEAD A<br>COMMUNITY?<br>BECOME A<br>COMMUNITY<br>PARTNER.</h2>
         </div>
 
       </div>
@@ -1189,5 +1189,11 @@
       setInterval(update, 10000);
     })();
   </script>
+<script>
+  // When arriving at /#about, re-align after the page (video) finishes loading
+  window.addEventListener('load', function () {
+    if (location.hash === '#about') { var el = document.getElementById('about'); if (el) setTimeout(function(){ el.scrollIntoView(); }, 150); }
+  });
+</script>
 </body>
 </html>
