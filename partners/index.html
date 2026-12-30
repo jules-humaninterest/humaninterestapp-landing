@@ -699,7 +699,7 @@
   <script>
     // Kit links: leave '' to hide a button until the file is ready.
     var KIT_LINKS = {
-      'kit-manifesto': '/#about',
+      'kit-manifesto': '',
       'kit-picture':   '',
       'kit-playbook':  '',
       'kit-agreement': ''
@@ -707,8 +707,13 @@
     Object.keys(KIT_LINKS).forEach(function (id) {
       var el = document.getElementById(id); if (!el) return;
       var url = KIT_LINKS[id];
-      if (!url) { el.classList.add('is-hidden'); } else { el.href = url; }
+      if (!url) { var c = el.closest('.resource-card'); (c || el).style.display = 'none'; } else { el.href = url; }
     });
+    (function () {
+      var cards = document.querySelectorAll('#kit-manifesto, #kit-picture, #kit-playbook, #kit-agreement');
+      var any = Array.prototype.some.call(cards, function (a) { var c = a.closest('.resource-card'); return c && c.style.display !== 'none'; });
+      if (!any) { var sec = cards[0] && cards[0].closest('section'); if (sec) sec.style.display = 'none'; }
+    })();
     // Carry ?ref=LEADID to the application form
     try {
       var ref = new URLSearchParams(location.search).get('ref');
