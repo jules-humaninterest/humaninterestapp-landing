@@ -239,17 +239,20 @@
 
     /* ── FINAL CTA ── */
     .cta-section {
-      padding: 100px 60px;
-      text-align: center;
+      padding: 80px 60px;
+      text-align: left;
       border-top: 1px solid var(--line);
     }
     .cta-inner {
-      max-width: 600px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: center; gap: 20px;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px;
     }
-    .cta-inner .btn-apply { align-self: center; }
-    .cta-logo { height: 160px; width: auto; display: block; }
-    @media (max-width: 768px) { .cta-logo { height: 120px; } }
+    .cta-left { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .cta-logo { height: 220px; width: auto; display: block; flex-shrink: 0; }
+    @media (max-width: 768px) {
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .cta-logo { height: 140px; }
+    }
     .cta-title {
       font-family: 'Anton', sans-serif;
       font-weight: 400; font-size: 88px; color: var(--yellow);
@@ -701,11 +704,13 @@
   <!-- ── FINAL CTA ── -->
   <section class="cta-section">
     <div class="cta-inner">
-      <img src="/imagen_logo_hi.png" alt="Human Interest App" class="cta-logo" width="120" height="120" loading="lazy" />
-      <h2 class="cta-title">Refer once.<br>Get paid every month.</h2>
-      <p class="hi-body">Apply in two minutes.</p>
-      <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
-      <p class="cta-contact">Have questions? <a href="mailto:support@humaninterestapp.com">Get in touch.</a></p>
+      <div class="cta-left">
+        <h2 class="cta-title">Refer once.<br>Get paid every month.</h2>
+        <p class="hi-body">Apply in two minutes.</p>
+        <a class="btn-apply" href="#apply" onclick="openModal(event)">Apply now ›</a>
+        <p class="cta-contact">Have questions? <a href="mailto:support@humaninterestapp.com">Get in touch.</a></p>
+      </div>
+      <img src="/imagen_logo_hi.png" alt="Human Interest App" class="cta-logo" width="220" height="220" loading="lazy" />
     </div>
   </section>
 
