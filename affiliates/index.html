@@ -874,16 +874,22 @@
     var RESOURCE_LINKS = {
       'link-brand-kit':     '',   // e.g. '../brand-kit.zip'
       'link-creator-brief': '',   // e.g. '../creator-brief.pdf'
-      'link-media-assets':  '',   // set to the media folder URL when ready (hidden until then)
-      'link-manifesto':     '/#about'
+      'link-media-assets':  '',   // paste the media folder URL when ready
+      'link-manifesto':     ''    // paste the manifesto URL when ready
     };
     Object.keys(RESOURCE_LINKS).forEach(function(id) {
       var el = document.getElementById(id);
       if (!el) return;
       var url = RESOURCE_LINKS[id];
-      if (!url || url === '#') { el.style.display = 'none'; }
+      if (!url || url === '#') { var c = el.closest('.resource-card'); (c || el).style.display = 'none'; }
       else { el.href = url; }
     });
+    // Hide the whole resources section while none of its cards has a link yet
+    (function () {
+      var cards = document.querySelectorAll('.resource-cards .resource-card');
+      var any = Array.prototype.some.call(cards, function (c) { return c.style.display !== 'none'; });
+      if (!any) { var sec = document.querySelector('.resource-cards'); sec = sec && sec.closest('section'); if (sec) sec.style.display = 'none'; }
+    })();
 
     // ── Modal open / close ──
     function openModal(e) {
