@@ -179,6 +179,55 @@ async function sendEmail(apiKey, to, subject, html) {
   });
 }
 
+// ── Mark the applicant in the Affiliate Applications sheet (best effort: never blocks the setup) ──
+// Finds the applicant's row by email (column C), sets Status (column O) to "Setup complete" and fills
+// columns P-R: when they finished, their Hi app username and their app phone. Column S ("In backend")
+// is left empty on purpose: it is a checkbox that the team ticks after authorizing the affiliate.
+// No bank or tax data ever goes to the sheet.
+function sheetsRequest(token, method, path, jsonBody) {
+  const body = jsonBody ? JSON.stringify(jsonBody) : null;
+  const headers = { Authorization: 'Bearer ' + token };
+  if (body) { headers['Content-Type'] = 'application/json'; headers['Content-Length'] = Buffer.byteLength(body); }
+  return new Promise((resolve, reject) => {
+    const req = https.request({ hostname: 'sheets.googleapis.com', path, method, headers }, (res) => {
+      let data = '';
+      res.on('data', c => data += c);
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) return reject(new Error('Sheets status ' + res.statusCode));
+        try { resolve(JSON.parse(data)); } catch (e) { resolve({}); }
+      });
+    });
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+async function markSetupComplete(token, sheetId, email, username, phone) {
+  const base = '/v4/spreadsheets/' + sheetId + '/values/';
+  const all = await sheetsRequest(token, 'GET', base + encodeURIComponent('A:O'));
+  const rows = all.values || [];
+  let rowNum = 0;
+  for (let i = rows.length - 1; i >= 1; i--) {   // newest matching row wins; row 1 is the header
+    if (String((rows[i] && rows[i][2]) || '').trim().toLowerCase() === email) { rowNum = i + 1; break; }
+  }
+  if (!rowNum) throw new Error('No matching row in the sheet');
+
+  // Headers for the new columns, only if P1 is still empty
+  const head = await sheetsRequest(token, 'GET', base + encodeURIComponent('P1:S1'));
+  if (!head.values || !head.values.length) {
+    await sheetsRequest(token, 'PUT', base + encodeURIComponent('P1:S1') + '?valueInputOption=RAW',
+      { values: [['Setup Completed At', 'Hi App Username', 'App Phone', 'In backend']] });
+  }
+  // Status: only move people who are still Pending (never overwrite a later status)
+  const current = String((rows[rowNum - 1] && rows[rowNum - 1][14]) || '').trim().toLowerCase();
+  if (!current || current === 'pending') {
+    await sheetsRequest(token, 'PUT', base + encodeURIComponent('O' + rowNum) + '?valueInputOption=RAW', { values: [['Setup complete']] });
+  }
+  await sheetsRequest(token, 'PUT', base + encodeURIComponent('P' + rowNum + ':R' + rowNum) + '?valueInputOption=RAW',
+    { values: [[new Date().toISOString(), String(username || '').slice(0, 120), String(phone || '').slice(0, 40)]] });
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
@@ -225,7 +274,7 @@ module.exports = async function handler(req, res) {
     }
 
     const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
-    const token = await getGoogleToken(credentials, 'https://www.googleapis.com/auth/drive.file');
+    const token = await getGoogleToken(credentials, 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets');
     const folderId = process.env.DRIVE_FOLDER_ID;
 
     // One folder per affiliate, inside the main folder
@@ -255,6 +304,13 @@ module.exports = async function handler(req, res) {
       submittedAt: new Date().toISOString(),
     }));
     await uploadToDrive(token, personFolder, 'bank-details.enc', 'application/octet-stream', Buffer.from(encryptedData));
+
+    // Mark the applicant in the sheet (best effort: a sheet problem must never block the setup)
+    try {
+      if (process.env.SHEET_ID) await markSetupComplete(token, process.env.SHEET_ID, email, username, phone);
+    } catch (e) {
+      console.error('setup sheet update skipped:', e.message);
+    }
 
     const apiKey = process.env.RESEND_API_KEY;
 
