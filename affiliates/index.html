@@ -70,13 +70,12 @@
 
     /* ── TYPOGRAPHY ── */
     .hi-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 72px; color: var(--yellow);
-      line-height: 1.0; text-transform: uppercase; margin: 0;
+      font-family: 'Anton', sans-serif; font-weight: 400;
+      font-size: 88px; color: var(--yellow);
+      line-height: 1.05; text-transform: uppercase; margin: 0;
     }
-    @media (max-width: 768px) {
-      .hi-title { font-size: 40px; }
-    }
+    @media (max-width: 1000px) { .hi-title { font-size: 64px; } }
+    @media (max-width: 768px) { .hi-title { font-size: 40px; } }
     .hi-label {
       font-size: 12px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--soft);
@@ -85,13 +84,12 @@
       font-size: 15px; color: var(--muted); line-height: 1.75;
     }
     .section-heading {
-      font-family: 'Anton', sans-serif;
-      font-size: 40px; color: var(--yellow);
-      text-transform: uppercase; margin: 0;
+      font-family: 'Anton', sans-serif; font-weight: 400;
+      font-size: 88px; color: var(--yellow);
+      line-height: 1.05; text-transform: uppercase; margin: 0;
     }
-    @media (max-width: 768px) {
-      .section-heading { font-size: 28px; }
-    }
+    @media (max-width: 1000px) { .section-heading { font-size: 64px; } }
+    @media (max-width: 768px) { .section-heading { font-size: 40px; } }
 
     /* ── PILL BUTTON (Apply now) ── */
     .btn-apply {
@@ -123,9 +121,10 @@
     .hero-left { display: flex; flex-direction: column; gap: 20px; }
     .hero-title {
       font-family: 'Anton', sans-serif;
-      font-size: 64px; color: var(--yellow);
-      text-transform: uppercase; line-height: 1.0; margin: 0;
+      font-weight: 400; font-size: 88px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.05; margin: 0;
     }
+    @media (max-width: 1000px) { .hero-title { font-size: 64px; } }
     .hero-phones { width: 100%; height: auto; display: block; border-radius: 16px; }
     @media (max-width: 768px) {
       .hero-section { padding: 48px 20px 40px; }
@@ -250,9 +249,10 @@
     }
     .cta-title {
       font-family: 'Anton', sans-serif;
-      font-size: 56px; color: var(--yellow);
-      text-transform: uppercase; line-height: 1.0;
+      font-weight: 400; font-size: 88px; color: var(--yellow);
+      text-transform: uppercase; line-height: 1.05;
     }
+    @media (max-width: 1000px) { .cta-title { font-size: 64px; } }
     .cta-contact {
       font-size: 13px; color: var(--soft);
     }
@@ -260,7 +260,7 @@
     .cta-contact a:hover { color: var(--text); }
     @media (max-width: 768px) {
       .cta-section { padding: 64px 20px; }
-      .cta-title { font-size: 36px; }
+      .cta-title { font-size: 40px; }
     }
 
     /* ── APPLICATION FORM MODAL ── */
@@ -872,9 +872,9 @@
   <script>
     // ── Resource link config — set URLs here, leave '#' to hide ──
     var RESOURCE_LINKS = {
-      'link-brand-kit':     '',   // e.g. '../brand-kit.zip'
+      'link-brand-kit':     'https://drive.google.com/drive/folders/1Kg_N2T9ByWx1FWPrAgRG1DS-NBkW0Arf?usp=sharing',
       'link-creator-brief': '',   // e.g. '../creator-brief.pdf'
-      'link-media-assets':  '',   // paste the media folder URL when ready
+      'link-media-assets':  'https://drive.google.com/drive/folders/1Kg_N2T9ByWx1FWPrAgRG1DS-NBkW0Arf?usp=sharing',
       'link-manifesto':     ''    // paste the manifesto URL when ready
     };
     Object.keys(RESOURCE_LINKS).forEach(function(id) {
@@ -882,7 +882,7 @@
       if (!el) return;
       var url = RESOURCE_LINKS[id];
       if (!url || url === '#') { var c = el.closest('.resource-card'); (c || el).style.display = 'none'; }
-      else { el.href = url; }
+      else { el.href = url; if (/^https?:/.test(url)) { el.target = '_blank'; el.rel = 'noopener'; } }
     });
     // Hide the whole resources section while none of its cards has a link yet
     (function () {
